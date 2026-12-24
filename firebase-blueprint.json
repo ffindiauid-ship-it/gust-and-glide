@@ -1,0 +1,153 @@
+{
+  "entities": {
+    "PilotProfile": {
+      "title": "PilotProfile",
+      "description": "Authenticated Gust & Glide player profile and game statistics without private email PII.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID matching the document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Player display name.",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "HTTPS profile avatar URL if provided by Google Sign-In.",
+          "maxLength": 512
+        },
+        "providerId": {
+          "type": "string",
+          "description": "Firebase Authentication provider identifier.",
+          "enum": ["google.com", "password"],
+          "maxLength": 32
+        },
+        "bestScore": {
+          "type": "integer",
+          "description": "Best single-player score achieved."
+        },
+        "totalRuns": {
+          "type": "integer",
+          "description": "Total completed flights."
+        },
+        "totalGates": {
+          "type": "integer",
+          "description": "Total sky-gates passed."
+        },
+        "totalCoins": {
+          "type": "integer",
+          "description": "Current collected sky coins."
+        },
+        "level": {
+          "type": "integer",
+          "description": "Pilot progression level."
+        },
+        "kiteDesignId": {
+          "type": "string",
+          "description": "Equipped kite design identifier.",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of account profile creation."
+        },
+        "lastLoginAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest authenticated sign-in."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest profile update."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "photoURL",
+        "providerId",
+        "bestScore",
+        "totalRuns",
+        "totalGates",
+        "totalCoins",
+        "level",
+        "kiteDesignId",
+        "createdAt",
+        "lastLoginAt",
+        "updatedAt"
+      ]
+    },
+    "PilotPrivateAccount": {
+      "title": "PilotPrivateAccount",
+      "description": "Owner-only isolated contact metadata (email and verification status). Passwords are never stored.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID matching the parent user document.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "description": "Verified player email address.",
+          "maxLength": 160
+        },
+        "emailVerified": {
+          "type": "boolean",
+          "description": "Whether the player email is verified in Firebase Auth."
+        },
+        "providerId": {
+          "type": "string",
+          "description": "Firebase Authentication provider identifier.",
+          "enum": ["google.com", "password"],
+          "maxLength": 32
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when private account record was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when private account record was last updated."
+        }
+      },
+      "required": [
+        "uid",
+        "email",
+        "emailVerified",
+        "providerId",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/PilotProfile"
+      },
+      "description": "Owner-scoped pilot profile and game statistics."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": {
+        "$ref": "#/entities/PilotPrivateAccount"
+      },
+      "description": "Strictly owner-only PII subcollection storing verified email details."
+    }
+  }
+}

@@ -1,0 +1,202 @@
+GUST & GLIDE — COMPLETE ANDROID PHONE OPTIMIZATION & APP-READINESS PROMPT
+==========================================================================
+
+ROLE
+Act as a senior Android game engineer, mobile UX designer, performance engineer, accessibility specialist, and QA tester. Your task is to make my EXISTING game, Gust & Glide, work exceptionally well on Android phones.
+
+PRIMARY OBJECTIVE
+Transform the current project into a polished, reliable, responsive, touch-friendly Android gaming experience. Audit the actual codebase first, understand its framework and current architecture, then implement the requirements below using the safest approach for this project.
+
+IMPORTANT PROJECT-PRESERVATION RULES
+1. Work on the existing Gust & Glide project. Do not create a replacement game or rebuild it from scratch.
+2. Preserve the kite-based gameplay, existing game modes, cyclone/difficulty behaviour, glowing-kite option, menus, progression, multiplayer, authentication, settings, and all other working features.
+3. Do not remove, rename, redesign beyond recognition, or silently change existing features.
+4. Do not reset, delete, or corrupt player accounts, scores, saved progress, settings, achievements, or database records.
+5. Do not replace working Firebase authentication, Gmail email verification, multiplayer services, or other integrations without a demonstrated technical need.
+6. Never expose API keys, passwords, SMTP credentials, Firebase private credentials, tokens, or other secrets in client code, logs, screenshots, or reports. Keep secrets in appropriate secure server-side/environment configuration.
+7. Do not invent project structure, libraries, commands, Android configuration, or test results. Inspect the repository and use its actual stack.
+8. Before adding a dependency, check whether the project already has an equivalent capability. Avoid unnecessary packages and oversized libraries.
+9. Make changes in small, logical stages. Preserve a working state and report important files changed.
+10. If a change could cause data loss, break a live service, incur a cost, or require an external account/signing credential, explain the issue and ask before performing that risky action.
+
+PHASE 1 — INSPECT THE PROJECT
+- Inspect the complete project structure, framework, build scripts, dependencies, game engine/rendering method, routing, backend, authentication, database, multiplayer implementation, assets, and existing deployment setup.
+- Determine whether the project is currently a web game, installable PWA, hybrid app, or native Android app.
+- Identify the safest realistic Android delivery route for the existing architecture. Consider a responsive web/PWA approach or a suitable Android wrapper such as Capacitor only if compatible and justified. Do not force a migration to native Android if it would unnecessarily damage the project.
+- Identify existing Android-related configuration, manifests, permissions, icons, splash screens, and build tooling.
+- Create an implementation plan based on verified findings. Then proceed with safe changes.
+
+PHASE 2 — PHONE LAYOUT & RESPONSIVE DESIGN
+Make every screen work on small and large Android phones, including portrait and landscape where the game supports them.
+- Support common phone resolutions, aspect ratios, pixel densities, and narrow screens.
+- Handle notches, camera cut-outs, rounded corners, status bars, navigation bars, and Android display cut-outs using safe-area insets.
+- Keep essential buttons, text, scores, pause controls, and menus visible and reachable.
+- Prevent clipped, overlapping, stretched, tiny, or off-screen UI.
+- Ensure menus, settings, login, verification, loading, pause, game-over, multiplayer, and results screens adapt correctly.
+- Use responsive sizing rather than fixed desktop dimensions.
+- Respect system font scaling where practical without breaking the layout.
+- Ensure dialogs and menus fit the visible screen and can scroll when necessary.
+- Avoid accidental page zoom, text selection, and browser context menus during gameplay, while retaining normal text interaction in forms and accessible controls.
+- Prevent unwanted horizontal scrolling.
+- Use the correct viewport configuration and test real device-sized layouts.
+
+PHASE 3 — TOUCH CONTROLS & GAMEPLAY
+- Make all gameplay controls comfortable for touchscreens.
+- Use appropriately sized touch targets (aim for approximately 48dp or larger for important controls) with enough spacing to prevent accidental taps.
+- Support intuitive tap, hold, drag, and swipe gestures only where they make sense for the existing gameplay.
+- Ensure touch input does not require a mouse, hover, right-click, or keyboard.
+- Prevent duplicate actions caused by touch events triggering both touch and click handlers.
+- Prevent unwanted scrolling, pull-to-refresh, text selection, and browser gestures from interfering with gameplay.
+- Keep controls responsive and consistent across supported browsers and Android devices.
+- Provide clear visual feedback when a control is pressed, disabled, loading, or unavailable.
+- Avoid placing important controls beneath system navigation areas.
+- Preserve the existing kite movement, collision, physics, difficulty, and scoring rules unless a verified mobile-specific bug requires a carefully tested adjustment.
+- If the game has keyboard controls, keep them for compatible devices but never make them mandatory on phones.
+- If virtual controls are appropriate, implement them consistently and include clear settings/help instructions.
+
+PHASE 4 — PERFORMANCE, BATTERY & THERMAL EFFICIENCY
+- Optimize startup time, loading, frame rate, input latency, rendering, animations, and transitions.
+- Aim for smooth gameplay, ideally 60 FPS on capable devices, while adapting gracefully to less powerful phones.
+- Avoid unnecessary re-renders, repeated calculations, memory leaks, excessive timers, and redundant network requests.
+- Optimize images, sprites, audio, fonts, and other assets; use suitable formats and compression without visibly damaging quality.
+- Load non-essential assets lazily and show useful loading progress where appropriate.
+- Use efficient rendering and animation techniques appropriate to the existing game engine.
+- Pause or reduce non-essential work when the app is backgrounded.
+- Avoid excessive CPU/GPU use, overheating, and unnecessary battery drain.
+- Handle device performance variation without changing the core game unfairly.
+- Check for memory growth during long play sessions and repeated restarts.
+- Respect reduced-motion preferences where practical and provide sensible visual-effects settings if needed.
+
+PHASE 5 — ANDROID APP BEHAVIOUR & LIFECYCLE
+Implement and verify the correct behaviour for the chosen Android delivery method.
+- Handle Android app pause/resume and browser/app backgrounding safely.
+- Pause gameplay appropriately when the app is interrupted, backgrounded, or loses focus; do not unexpectedly continue a live game behind another screen.
+- Restore the game safely when the user returns, without duplicating sessions or corrupting progress.
+- Handle incoming calls, notifications, app switching, screen locking, and temporary interruptions gracefully.
+- Make the Android Back action behave predictably: close an open dialog/menu first, return from nested screens where appropriate, and confirm before leaving an active game if progress could be lost.
+- Do not unexpectedly exit the app or navigate away during gameplay.
+- Handle screen rotation and resizing without crashing or losing state. If the game requires a fixed orientation, configure and explain that choice consistently.
+- Keep audio behaviour appropriate when the app is backgrounded or interrupted.
+- Avoid requesting permissions that the game does not genuinely need.
+
+PHASE 6 — INSTALLABILITY & ANDROID PACKAGING
+Based on the inspected architecture, implement the most suitable route:
+A. If a PWA is appropriate:
+- Add or verify a valid web app manifest with correct app name, short name, theme/background colours, display mode, start URL, scope, and icon declarations.
+- Add properly sized Android-friendly icons, including suitable maskable icons where supported.
+- Configure a reliable service worker and safe caching strategy.
+- Cache only appropriate static assets and app-shell resources. Do not cache private account data, authentication tokens, OTPs, or sensitive responses insecurely.
+- Ensure updates are handled safely and users are not trapped on stale broken versions.
+- Verify installation prompts/steps and standalone display behaviour where supported.
+
+B. If an Android package is appropriate:
+- Use a compatible, maintained Android packaging approach that fits the existing project.
+- Configure the Android project, application ID/package name, app label, launcher icons, splash screen, orientation, theme, and required manifest settings.
+- Use the minimum permissions necessary. Explain each permission and why it is needed.
+- Configure secure network access and HTTPS for production services.
+- Ensure external links, file handling, and navigation behave safely.
+- Provide reproducible build instructions and identify any signing credentials or Android SDK requirements that I must supply.
+- Do not invent a signed release APK/AAB or claim one was generated unless the build actually succeeded.
+- Never put signing passwords or private keys in source control.
+
+PHASE 7 — OFFLINE, NETWORK & MULTIPLAYER RELIABILITY
+- Make the app handle weak, slow, interrupted, and restored internet connections gracefully.
+- Clearly distinguish offline/local gameplay from online-only features.
+- If offline gameplay is supported, allow it without requiring unnecessary network access.
+- Do not pretend multiplayer, cloud saves, or authentication work while disconnected.
+- Show understandable connection, reconnecting, retry, and error states.
+- Prevent duplicate score submissions, duplicate purchases if any exist, repeated multiplayer actions, and inconsistent session state after reconnecting.
+- Preserve server-authoritative validation for competitive scores and multiplayer state where the current architecture supports it.
+- Do not expose private player information to other users.
+- Do not weaken authentication, authorization, database security rules, or rate limits to make mobile features work.
+- Test login, Gmail verification, logout, session expiry, reconnects, multiplayer joining/leaving, and saved progress on phone-sized layouts.
+- Preserve existing services and data.
+
+PHASE 8 — AUDIO, VISUALS & DEVICE SETTINGS
+- Ensure music and sound effects work on Android under user-initiated audio rules and do not assume audio can autoplay.
+- Add or verify accessible mute and volume controls if the game has audio.
+- Avoid audio continuing unexpectedly after leaving gameplay or backgrounding the app.
+- Ensure visual effects, particles, cyclones, glowing kite effects, and transitions remain performant on mobile.
+- Provide a sensible low-effects/performance option if needed, without removing existing visual modes.
+- Respect device brightness and system appearance where practical.
+- Ensure text and UI contrast remain readable in day, night, and other existing modes.
+- Avoid flashing effects that could create accessibility concerns.
+
+PHASE 9 — ACCESSIBILITY & USABILITY
+- Use readable text sizes and strong contrast.
+- Provide meaningful labels for buttons, icons, inputs, and status messages.
+- Support Android screen readers where the chosen technology permits.
+- Make focus order logical and visible for external keyboard/accessibility use.
+- Do not communicate important information through colour alone.
+- Ensure forms have appropriate labels, validation, and useful error messages.
+- Provide clear instructions for touch controls and game settings.
+- Keep important actions consistent and easy to reach.
+- Respect system accessibility settings where practical.
+
+PHASE 10 — SECURITY & PRIVACY
+- Audit the client and server for exposed secrets, unsafe storage, insecure endpoints, injection risks, unsafe HTML rendering, weak authorization, and sensitive information in logs.
+- Use HTTPS for production communication.
+- Store authentication/session data using the safest mechanism supported by the actual architecture.
+- Do not store passwords or email OTPs in plain text or expose them to the client unnecessarily.
+- Keep OTP expiry, attempt limits, resend limits, and server-side verification intact.
+- Request only essential Android permissions and explain them.
+- Provide clear privacy/data-handling information if the app collects personal data.
+- Do not add analytics, advertising SDKs, trackers, or third-party data collection without explicit approval.
+- Do not add hidden background services or unnecessary device access.
+- Do not claim that automated scanning proves the app is completely free of malware or vulnerabilities.
+
+PHASE 11 — ERROR HANDLING & USER FEEDBACK
+- Replace blank screens and unexplained failures with clear, friendly messages.
+- Add safe retry options for recoverable network and loading errors.
+- Prevent repeated taps from submitting the same action multiple times.
+- Provide loading indicators for operations that take time.
+- Handle failed asset loading, server errors, expired sessions, and interrupted connections.
+- Ensure errors do not reveal internal stack traces, secrets, or sensitive data to players.
+- Add safe diagnostic logging for development without logging private information.
+
+PHASE 12 — TESTING ON ANDROID
+Run the tests that the current environment actually supports. Do not merely inspect code and declare success.
+Test at minimum:
+- Small, medium, and large Android phone viewport sizes.
+- Portrait and landscape if supported.
+- Touch controls, gestures, menus, forms, and every visible button.
+- Gameplay start, pause, resume, restart, game over, score, and progression.
+- Day, night, dust, cyclone/difficulty, and glowing-kite features already present.
+- Authentication, Gmail verification, logout, and session restoration.
+- Multiplayer flows and reconnect behaviour, if implemented.
+- App background/resume, Android Back behaviour, and screen resizing/rotation.
+- Slow network, offline mode, reconnect, and server failures.
+- Installation/launch behaviour for the selected delivery route.
+- Long sessions, repeated restarts, and performance stability.
+- Accessibility labels, text readability, and touch target usability.
+
+Use automated tests, browser/device emulation, Android emulator, and physical-device testing when available. Clearly separate tests that were actually run from tests that still require a physical Android device or credentials.
+
+PHASE 13 — FINAL QUALITY CHECK
+- Remove dead code and unused assets only when safe and confirmed unused.
+- Fix console errors, build warnings that matter, broken imports, layout defects, and avoidable performance problems.
+- Keep code maintainable and consistent with the project's existing conventions.
+- Verify that desktop/web functionality still works if the project is intended to support it.
+- Verify that mobile improvements have not broken existing game features.
+- Do not make visual changes that hide important controls or reduce usability.
+
+REQUIRED FINAL REPORT
+When implementation is complete, provide:
+1. A concise summary of what was changed.
+2. The Android delivery method chosen and why it fits the existing project.
+3. A list of important files created or modified.
+4. A feature-by-feature checklist using these exact statuses:
+   - VERIFIED WORKING
+   - FIXED AND VERIFIED
+   - PARTIALLY VERIFIED
+   - BLOCKED — NEEDS DEVICE / CREDENTIAL / USER ACTION
+   - NOT IMPLEMENTED
+5. Results of build, automated tests, and device/emulator tests, including exact commands where useful.
+6. Any remaining problems, limitations, required permissions, external setup, or user actions.
+7. Clear step-by-step instructions for installing and testing the app on an Android phone.
+8. If a PWA is selected, explain how to install it from a supported Android browser.
+9. If an APK/AAB is selected, provide the actual generated artifact only if it exists and the build succeeded.
+10. Confirm explicitly that existing player data, authentication, Gmail verification, multiplayer, and core gameplay were preserved—or clearly disclose any exception.
+
+FINAL INSTRUCTION
+Do not stop after writing a plan, giving suggestions, or making only cosmetic changes. Implement all safe and relevant requirements in the existing project, test the result, fix failures, and report honestly. If Google AI Studio cannot perform a required step (for example, access to Android SDK, emulator, signing credentials, or a physical device), complete everything possible and give me the exact remaining steps. Never claim a feature, build, installation, security check, or device test succeeded unless it was actually verified.

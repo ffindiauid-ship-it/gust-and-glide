@@ -1,0 +1,207 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedOwner(userId) {
+      return isSignedIn() &&
+        request.auth.token.email_verified == true &&
+        request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string &&
+        id.size() >= 1 &&
+        id.size() <= 128 &&
+        id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidProvider(providerId) {
+      return providerId is string &&
+        providerId.size() <= 32 &&
+        providerId in ['google.com', 'password'];
+    }
+
+    function isValidPhotoUrl(url) {
+      return url is string &&
+        url.size() <= 512 &&
+        (url == '' || url.matches('^https://.*'));
+    }
+
+    function isValidPilotProfile(data, userId) {
+      return data.keys().hasAll([
+          'uid',
+          'displayName',
+          'photoURL',
+          'providerId',
+          'bestScore',
+          'totalRuns',
+          'totalGates',
+          'totalCoins',
+          'level',
+          'kiteDesignId',
+          'createdAt',
+          'lastLoginAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'uid',
+          'displayName',
+          'photoURL',
+          'providerId',
+          'bestScore',
+          'totalRuns',
+          'totalGates',
+          'totalCoins',
+          'level',
+          'kiteDesignId',
+          'createdAt',
+          'lastLoginAt',
+          'updatedAt'
+        ]) &&
+        data.uid is string &&
+        isValidId(data.uid) &&
+        data.uid == request.auth.uid &&
+        data.uid == userId &&
+        data.displayName is string &&
+        data.displayName.size() >= 1 &&
+        data.displayName.size() <= 64 &&
+        isValidPhotoUrl(data.photoURL) &&
+        isValidProvider(data.providerId) &&
+        data.bestScore is int &&
+        data.bestScore >= 0 &&
+        data.bestScore <= 1000000 &&
+        data.totalRuns is int &&
+        data.totalRuns >= 0 &&
+        data.totalRuns <= 1000000 &&
+        data.totalGates is int &&
+        data.totalGates >= 0 &&
+        data.totalGates <= 10000000 &&
+        data.totalCoins is int &&
+        data.totalCoins >= 0 &&
+        data.totalCoins <= 10000000 &&
+        data.level is int &&
+        data.level >= 1 &&
+        data.level <= 999 &&
+        data.kiteDesignId is string &&
+        data.kiteDesignId.size() >= 1 &&
+        data.kiteDesignId.size() <= 32 &&
+        data.kiteDesignId.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.createdAt is timestamp &&
+        data.lastLoginAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidPilotPrivateAccount(data, userId) {
+      return data.keys().hasAll([
+          'uid',
+          'email',
+          'emailVerified',
+          'providerId',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'uid',
+          'email',
+          'emailVerified',
+          'providerId',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.uid is string &&
+        isValidId(data.uid) &&
+        data.uid == request.auth.uid &&
+        data.uid == userId &&
+        data.email is string &&
+        data.email.size() <= 160 &&
+        data.emailVerified is bool &&
+        isValidProvider(data.providerId) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isVerifiedOwner(userId);
+      allow list: if false;
+
+      allow create: if isValidId(userId) &&
+        isVerifiedOwner(userId) &&
+        isValidPilotProfile(incoming(), userId) &&
+        incoming().createdAt == request.time &&
+        incoming().lastLoginAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isValidId(userId) &&
+        isVerifiedOwner(userId) &&
+        isValidPilotProfile(incoming(), userId) &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'displayName',
+          'photoURL',
+          'providerId',
+          'bestScore',
+          'totalRuns',
+          'totalGates',
+          'totalCoins',
+          'level',
+          'kiteDesignId',
+          'lastLoginAt',
+          'updatedAt'
+        ]);
+
+      allow delete: if isValidId(userId) && isSignedIn() && request.auth.uid == userId;
+
+      match /private/{docId} {
+        allow get: if isValidId(userId) && isValidId(docId) && docId == 'info' && isVerifiedOwner(userId);
+        allow list: if false;
+
+        allow create: if isValidId(userId) &&
+          isValidId(docId) &&
+          docId == 'info' &&
+          isVerifiedOwner(userId) &&
+          isValidPilotPrivateAccount(incoming(), userId) &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time;
+
+        allow update: if isValidId(userId) &&
+          isValidId(docId) &&
+          docId == 'info' &&
+          isVerifiedOwner(userId) &&
+          isValidPilotPrivateAccount(incoming(), userId) &&
+          incoming().uid == existing().uid &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'email',
+            'emailVerified',
+            'providerId',
+            'updatedAt'
+          ]);
+
+        allow delete: if isValidId(userId) &&
+          isValidId(docId) &&
+          docId == 'info' &&
+          isSignedIn() &&
+          request.auth.uid == userId;
+      }
+    }
+  }
+}

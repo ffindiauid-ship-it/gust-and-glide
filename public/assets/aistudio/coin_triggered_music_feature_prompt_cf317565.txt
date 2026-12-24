@@ -1,0 +1,197 @@
+Google AI Studio Prompt — Coin-Triggered Music & Music Player Feature
+
+You are an expert game developer and audio-engineering assistant.
+Integrate a polished Coin-Triggered Music & Music Player feature into my
+existing game project.
+
+1. First inspect the existing project
+
+Before changing anything: - Inspect the complete project structure,
+framework, language, game engine, current audio system, coin/reward
+logic, UI patterns, and asset-loading approach. - Identify the exact
+function/event that runs whenever the player receives or collects
+coins. - Reuse the existing architecture and styling. Do not rebuild the
+game or replace working systems. - Do not assume a framework or invent
+files/APIs that do not exist. If an essential detail is missing, explain
+what is needed. - Make a backup or keep changes small and modular where
+practical.
+
+2. Main feature: music reacts when coins are received
+
+Whenever the player receives coins—whether from collecting a coin,
+completing a mission, a reward, a purchase, or another in-game reward
+event: - Trigger a short, satisfying musical beat/reward accent (for
+example, a bass hit, percussion flourish, or coin-reward sound) that
+fits the currently playing music. - Add a brief visual pulse/animation
+to the coin counter and reward UI, timed with the accent. - If music is
+playing, mix the reward accent over the music without abruptly stopping
+or restarting the song. - Avoid excessive sound if several coins are
+collected rapidly. Combine rapid coin events into a tasteful sequence or
+throttle the accent with a configurable cooldown. - If no music is
+playing, play the normal coin-reward sound instead. - Provide separate
+volume controls for background music, coin/reward sounds, and any
+beat/effect layer. - Respect mute, pause, gameplay pause, and the
+device’s audio focus where supported. - Prevent audio overlap, clipping,
+sudden volume spikes, and memory leaks. - Ensure the feature is
+triggered by the actual coin-received event, not merely by the coin
+counter visually changing. Do not award extra coins or modify the game’s
+economy.
+
+3. Built-in music player
+
+Add a clean, mobile-friendly music player that fits the existing game’s
+design. Include: - Play, pause, resume, next, previous, seek/progress
+bar, elapsed time, and track duration when available. - Track title,
+artist, and album artwork when available. - Playlist/queue support,
+repeat, shuffle, and a recently played list. - Background playback only
+if the platform and current app architecture support it. - Persistent
+user settings for music volume, effects volume, mute, and preferred
+playback source. - Clear loading, unsupported-format, unavailable-track,
+and playback-error messages. - A compact player view during gameplay and
+a fuller player/settings screen. - Accessible buttons, readable text,
+and touch targets suitable for phones.
+
+4. Supported music sources and important platform restrictions
+
+Allow the player to choose among these sources, but use each service
+only through its legitimate supported playback method:
+
+A. Local MP3 files
+
+-   Let the user select an MP3 file from their device using the
+    platform’s official file picker.
+-   Request only the minimum permissions required; do not scan the
+    user’s storage.
+-   Play the selected file using the project’s supported audio APIs.
+-   Where supported, allow other common formats such as M4A, AAC, and
+    WAV, and clearly report unsupported formats.
+-   Do not upload personal music files to a server unless the user
+    explicitly chooses a supported upload feature and understands it.
+
+B. Direct audio links
+
+-   Allow a user to paste a direct link to an audio file (for example, a
+    public MP3 URL).
+-   Validate the URL and supported format, handle CORS/network failures,
+    and show a useful error.
+-   Do not treat an ordinary webpage URL as a direct audio file.
+-   Do not bypass authentication, paywalls, DRM, download restrictions,
+    or access controls.
+
+C. YouTube, Spotify, JioSaavn and other music services
+
+-   Add source options for YouTube, Spotify, JioSaavn, and other
+    services only where their official APIs, SDKs, embed players, or
+    deep links permit the requested action.
+-   Use official player/embed/SDK integrations and comply with each
+    service’s developer terms, playback rules, authentication
+    requirements, regional availability, and subscription restrictions.
+-   A pasted song or playlist URL should be recognized and routed to the
+    correct official integration when supported.
+-   If direct in-game playback is not permitted or is unavailable, show
+    an Open in [service] action that launches the official app or
+    website. Do not pretend the song is playing inside the game.
+-   Do not extract audio from YouTube videos, scrape streaming sites,
+    download protected streams, use unofficial APIs, or bypass
+    Spotify/JioSaavn restrictions.
+-   Never request or store a user’s service password. Use official OAuth
+    only if an approved integration genuinely requires it, and store
+    tokens securely using the platform’s recommended method.
+-   Explain clearly which services support in-app playback and which can
+    only open externally. Never promise universal playback from every
+    link.
+
+5. Beat response and synchronization
+
+-   For local files or other sources where audio data is legitimately
+    accessible, implement lightweight beat/onset detection or
+    audio-reactive effects if the platform supports it.
+-   Prefer efficient native/Web Audio/game-engine audio analysis. Avoid
+    sending audio to an external server.
+-   Use detected beats to animate a subtle music visualizer, equalizer,
+    or background pulse.
+-   The coin-reward accent should be timed to the next suitable beat
+    when practical; if beat detection is unavailable, play it
+    immediately with a short, smooth fade.
+-   Do not claim exact beat synchronization for protected third-party
+    streams when the app cannot access their audio data.
+-   Keep CPU, battery, and memory use low, especially on Android phones.
+
+6. User interface and settings
+
+Add a Music section to the existing game settings or pause menu.
+Include: - Music on/off. - Background music volume. - Coin/reward sound
+volume. - Beat/visualizer effect on/off. - Music source selector. - Add
+local MP3 / paste direct audio link. - Service buttons for YouTube,
+Spotify, and JioSaavn, showing their actual supported behavior. -
+Current track and playback controls. - A short explanation of any
+service limitations.
+
+Keep the UI visually consistent with the existing game. Do not cover
+important gameplay controls. Make the feature responsive on different
+phone screen sizes.
+
+7. Reliability, privacy and performance
+
+-   Handle missing files, deleted files, invalid URLs, network loss,
+    unsupported services, permission denial, audio focus interruptions,
+    and app background/foreground transitions.
+-   Do not crash or freeze gameplay if music fails.
+-   Stop/release audio resources correctly when leaving the relevant
+    screen or closing the app.
+-   Avoid unnecessary background services, excessive battery use,
+    analytics, or collection of listening history.
+-   Store only the settings and playlist data that are needed, using the
+    project’s existing safe persistence method.
+-   Never expose API keys or secrets in client-side code. If an official
+    service requires a backend, explain and implement it securely only
+    if the existing project supports it.
+
+8. Integration requirements
+
+-   Integrate with the existing coin/reward system through one central
+    event or callback so every legitimate coin-reward path behaves
+    consistently.
+-   Keep music playback and reward effects in a dedicated, reusable
+    audio/music module or service that matches the project’s
+    architecture.
+-   Do not duplicate coin awards, change reward values, break save data,
+    or remove existing sounds.
+-   Preserve all existing game features, screens, navigation, and design
+    unless a change is essential for this feature.
+-   Add clear comments for important integration points and
+    configuration values.
+
+9. Testing checklist
+
+After implementation, test and report: 1. Receiving one coin triggers
+one reward accent and the coin UI pulse. 2. Receiving many coins quickly
+does not create deafening overlapping sounds. 3. Music continues
+smoothly while coin rewards play. 4. MP3 selection and playback work on
+the target platform. 5. A valid direct audio URL works when permitted;
+invalid URLs show a helpful error. 6. YouTube, Spotify, and JioSaavn
+links use only supported official playback or open externally. 7. Play,
+pause, seek, next, previous, shuffle, repeat, and volume controls work
+where supported. 8. Mute and settings persist after restarting the game.
+9. Audio interruptions, network loss, and missing files do not crash the
+game. 10. Existing gameplay, coin rewards, and saved progress still
+work.
+
+10. Final delivery
+
+-   Implement the feature in the existing project rather than merely
+    describing it.
+-   List every file created or changed and explain its purpose.
+-   Identify any API keys, developer accounts, permissions, or platform
+    configuration that I must provide.
+-   Be honest about services that cannot legally or technically play
+    inside the game.
+-   Give me simple step-by-step instructions to run and test the feature
+    on an Android phone.
+-   If something cannot be completed in the current environment, explain
+    exactly why and provide the closest compliant implementation.
+
+Priority: Keep the game stable, make coin rewards feel exciting and
+rhythmically connected to the music, support local MP3 playback, and
+integrate external music services only through their official supported
+options.

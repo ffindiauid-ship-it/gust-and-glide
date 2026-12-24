@@ -1,0 +1,6 @@
+{
+  "name": "Gust & Glide",
+  "description": "A sunlit one-touch flying arcade game where you guide an origami wind glider through carved stone sky-gates.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

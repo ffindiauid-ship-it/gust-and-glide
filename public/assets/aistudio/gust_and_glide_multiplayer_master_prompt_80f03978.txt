@@ -1,0 +1,181 @@
+GUST & GLIDE — MULTIPLAYER + RECOMMENDED SYSTEMS
+MASTER IMPLEMENTATION PROMPT
+
+PROJECT CONTEXT
+You are working on an existing kite-based arcade game named “Gust & Glide”. The player controls a KITE, not a bird.
+
+Already implemented and MUST be preserved:
+- Day mode
+- Night mode
+- Dust mode
+- Cyclones that appear as difficulty increases
+- Night Mode glowing-kite option, including colour selection in the menu
+
+Your task is to add a reliable, real online multiplayer experience and the recommended supporting systems below. First inspect the existing project completely. Identify its framework, architecture, game loop, physics, state management, menus, persistence, and backend (if any). Do not guess, replace working systems, or rewrite the game unnecessarily.
+
+NON-NEGOTIABLE PRESERVATION RULES
+1. Preserve the existing single-player game, controls, physics, scoring, progression, difficulty, and overall feel.
+2. Preserve Day, Night, Dust, Cyclone progression, glowing-kite effects, and kite colour selection.
+3. Keep the player character a kite. Do not change it into a bird or another object.
+4. Do not remove, rename, or break existing screens, settings, assets, or saved data.
+5. Integrate multiplayer into the current architecture. Avoid an incompatible game engine or unnecessary dependencies.
+6. Keep single-player playable when online services are unavailable.
+7. Never present simulated bots, fake users, fabricated matches, or local-only results as real online multiplayer.
+8. Never expose secret keys or privileged credentials in client code. Use secure server-side configuration and validate important match results on the server.
+9. Make changes incrementally and keep the project runnable after each phase.
+10. After implementation, report precisely what works, what is incomplete, and what requires external setup.
+
+PRODUCT IDENTITY
+Use “Gust & Glide” as the only game name in all new multiplayer UI, menus, room screens, labels, and branding. Do not use the old working name “KiteRush”. Keep branding configurable if the project already has a name system.
+Suggested visual identity: a sharp diamond-shaped kite with a dynamic wind trail, using a polished modern arcade style. Coordinate new UI with the existing game's visual design. Do not replace existing art unnecessarily.
+
+PHASE 0 — PROJECT AUDIT AND PLAN
+- Inspect the complete project and identify entry points, components, game loop, rendering system, physics, storage, networking, and build scripts.
+- Identify whether a backend or real-time networking provider already exists.
+- Check mobile layout, touch controls, and current performance.
+- List files that need changes and explain why.
+- Choose a networking architecture compatible with the existing project. If no backend exists, recommend a suitable real-time backend and clearly identify required setup, costs/limits, environment variables, and security rules. Do not claim it is configured unless it is.
+- Establish a baseline build and test the existing single-player game before modifications.
+- Do not start implementation until the audit has identified the safest integration approach.
+
+PHASE 1 — REAL ONLINE MULTIPLAYER FOUNDATION (HIGHEST PRIORITY)
+
+A. QUICK MATCH
+- Let players enter a matchmaking queue.
+- Match real connected players using region/latency and skill or score bands where practical.
+- Show searching, matched, connecting, waiting, timeout, and error states.
+- Provide cancel and retry controls.
+- Clean up queue entries when a player leaves or disconnects.
+
+B. PRIVATE ROOMS
+- Create a room and generate a short, shareable room code or invitation link.
+- Join a room using a valid code.
+- Support host and participant roles.
+- Show connected players, selected settings, and ready status.
+- Validate room codes and room capacity on the server.
+- Provide leave-room and host-leave handling.
+
+C. REAL-TIME RACE MODE
+- Start with a reliable 2-player race.
+- Support up to 8 players only if backend capacity and performance tests prove it stable.
+- Synchronize match start, countdown, player identity, progress, score, finish state, and results.
+- Keep gameplay responsive; avoid unnecessary high-frequency network updates.
+- Use server-authoritative validation for scores, finish order, and important match events wherever feasible.
+- Define fair rules for ties, disconnects, late joins, and abandoned matches.
+- Never allow a client to declare an unverified win.
+
+D. LOBBY AND MATCH FLOW
+- Create a multiplayer lobby with player list, kite preview, ready/unready controls, host controls, and match settings.
+- Use a synchronized countdown before starting.
+- Show loading, reconnecting, match-in-progress, completed, and failure states.
+- Provide results, rematch, return-to-lobby, and exit options.
+
+PHASE 2 — RELIABILITY AND PLAYER EXPERIENCE
+- Add a reconnection grace period for temporary network loss.
+- Handle app backgrounding, tab refresh, and device sleep safely.
+- Show clear network status and latency where available.
+- Handle host disconnect, server errors, room expiry, full rooms, invalid codes, and matchmaking timeout.
+- Prevent duplicate joins, duplicate rewards, stale sessions, and inconsistent match states.
+- Keep single-player available as a graceful fallback.
+- Optimize for mobile data, Wi-Fi changes, and lower-end devices.
+- Never freeze the game while waiting for network responses.
+
+PHASE 3 — SOCIAL AND PLAYER IDENTITY
+- Player display name and unique player identifier.
+- Profile with selected kite appearance, stats, wins, races, and achievements.
+- Friends list and friend invitations, if supported by the backend.
+- Invite friends to private rooms using a code or shareable link.
+- Recent players and block/report controls where appropriate.
+- Preset quick-chat messages and non-disruptive emotes. Do not add unrestricted chat unless proper moderation and safety are designed.
+- Do not expose private personal information.
+
+PHASE 4 — ADDITIONAL MULTIPLAYER MODES
+Only begin after Quick Match, Private Rooms, and Race Mode are stable:
+- Survival race: remain in play as long as possible.
+- Team race: players compete in teams.
+- Cooperative challenge: players work toward a shared target.
+- Time attack: complete a course or score target quickly.
+- Tournament events and scheduled competitions, if backend support is reliable.
+- Spectator mode, only if it does not compromise match integrity.
+Every mode needs documented rules, fair scoring, clear UI, and server-backed results for online competition.
+
+PHASE 5 — LEADERBOARDS, PROGRESSION, AND EVENTS
+- Global and friends leaderboards.
+- Separate rankings by mode where useful.
+- Match history and personal statistics.
+- Achievements, badges, titles, and unlockable cosmetic rewards.
+- Daily/weekly challenges and seasonal competitions, if supported reliably.
+- Prevent duplicate claims and validate competitive results server-side.
+- Do not make paid purchases or real-money rewards part of this task.
+
+PHASE 6 — FAIR PLAY, SECURITY, AND PERFORMANCE
+- Validate scores, match completion, room membership, and rewards on the server.
+- Rate-limit sensitive requests and protect matchmaking/room endpoints.
+- Reject impossible or malformed game-state updates.
+- Do not trust client-submitted leaderboard scores without validation.
+- Use secure authentication/session handling appropriate to the existing project.
+- Keep credentials out of source control and client bundles.
+- Add useful error logging without recording sensitive player data.
+- Test latency, packet loss, disconnects, reconnects, simultaneous joins, and server restarts.
+- Keep frame rate and touch responsiveness acceptable on supported mobile devices.
+- Do not promise cheat-proof protection; document realistic safeguards and limitations.
+
+PHASE 7 — UI AND ACCESSIBILITY
+- Add a clear Multiplayer entry point without disrupting the existing menu.
+- Provide Quick Match, Create Room, Join Room, Friends (if supported), and Leaderboards (when implemented).
+- Design readable lobby, room-code, matchmaking, countdown, result, and error screens.
+- Support different screen sizes and mobile touch interaction.
+- Include loading indicators, empty states, confirmations, and useful error messages.
+- Make buttons accessible and prevent accidental repeated submissions.
+- Maintain the existing game's style and use “Gust & Glide” consistently.
+
+RECOMMENDED DELIVERY ORDER
+Follow this exact priority order:
+1. Project audit and baseline tests.
+2. Quick Match foundation.
+3. Private Rooms and room codes.
+4. Real-time 2-player Race Mode.
+5. Lobby, ready system, synchronized countdown, results, and rematch.
+6. Reconnection and network reliability.
+7. Leaderboards and match history.
+8. Friends/invites and player profiles.
+9. Team, survival, cooperative, and time-attack modes.
+10. Tournaments, events, spectator mode, and advanced social features.
+
+Do not begin Priority 7 or later while the earlier multiplayer foundation is unstable. Prefer a small, complete, tested feature over many unfinished screens.
+
+TESTING AND ACCEPTANCE CHECKLIST
+- Existing single-player mode still works exactly as before.
+- Day, Night, Dust, Cyclones, glowing-kite option, and colour selection all remain functional.
+- Two separate real devices or browser clients can join the same online match.
+- Quick Match connects real players, or clearly reports that backend setup is missing.
+- Private room creation, code joining, leaving, and invalid-code handling work.
+- Match start and results are synchronized.
+- Disconnect and reconnect behavior is tested.
+- No fake players or fake online status are displayed.
+- No secrets are exposed in client code or committed files.
+- Mobile layout and touch controls work.
+- Build, lint, and available automated tests pass.
+- Any unimplemented feature is clearly labelled as not implemented.
+
+IMPLEMENTATION RULES
+- Inspect before editing; do not assume filenames or framework.
+- Reuse existing components, assets, state, and game logic wherever possible.
+- Avoid broad refactors unrelated to multiplayer.
+- Make small changes and test after each phase.
+- Do not silently remove existing functionality to make multiplayer easier.
+- If an external backend, account, API key, database, or deployment step is required, explain exactly what is needed and pause rather than pretending it is complete.
+- Do not hardcode secrets, fabricate API responses, or use local mock data as proof of online functionality.
+- If a requested feature is not feasible in the current architecture, explain the limitation and propose the least disruptive alternative.
+
+FINAL REPORT REQUIRED
+At the end, provide:
+1. What you inspected.
+2. Files changed and purpose of each.
+3. Features genuinely implemented and tested.
+4. Features still incomplete.
+5. Backend/provider setup still required, with exact steps.
+6. Tests run and their actual results.
+7. Any risks, limitations, or next recommended task.
+
+Start with PHASE 0. Audit the existing “Gust & Glide” project first, then implement in the priority order above. Preserve all existing kite gameplay and modes throughout.

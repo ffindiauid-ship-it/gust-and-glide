@@ -1,0 +1,149 @@
+GUST & GLIDE — REMAINING WORK, FINAL VERIFICATION & RELEASE-READINESS PROMPT
+
+PROJECT
+You are working on my existing Gust & Glide game project in Google AI Studio. Continue from the current project state. Do NOT recreate the project, replace its architecture, or perform another broad rewrite.
+
+IMPORTANT CONTEXT FROM THE PREVIOUS AUDIT
+The previous audit reported that the main game, swept pipe/obstacle collision, 3-heart system, one-time 100-coin revive, score lock after game over, email verification gate, Firebase rules, multiplayer protections, and automated test suites were implemented and passed their reported checks.
+
+The previous report also identified items that were NOT fully completed or independently verified:
+1. Physical Android-device verification is still outstanding.
+2. Live Gmail SMTP delivery and live Firebase Console/authentication/database behavior were not fully verified against real configured services.
+3. Four moderate development/build-tooling dependency advisories were reported in transitive glob/minimatch dependencies, including paths associated with vite-plugin-pwa/workbox-build, eslint, and @firebase/eslint-plugin-security-rules. No critical/high or production-runtime vulnerabilities were reported at that time. Recheck current results; do not assume they are unchanged.
+4. Multiplayer room and leaderboard persistence was reported as in-memory and therefore resets when the server restarts. Determine whether this is intentional for the current release or whether durable persistence is required.
+5. The production build reportedly copies public/assets/aistudio/*.txt into dist/assets/aistudio/, although Workbox excludes those files from precaching. Verify whether these prompt/text files should be shipped publicly at all.
+6. A Vite config warning was reported around vite.config.ts using __dirname with configLoader:'native' (reported near line 122); check whether it still occurs and fix safely if needed.
+7. A development PWA warning reported that a glob pattern matched no files in /app/applet/dev-dist. Determine whether this is only a development-environment path issue or indicates a real PWA configuration problem.
+8. The previous report did not establish a completed physical Android install/offline test, real Gmail delivery test, or full live Firebase verification.
+
+PRIMARY OBJECTIVE
+Perform a careful, evidence-based audit of every remaining incomplete, blocked, warning, deferred, or unverified item. Inspect the actual current repository and configuration first. Compare the current state against the previous audit context above. Identify anything else left unfinished, including overlooked TODOs, incomplete features, disabled controls, placeholder screens, broken links/routes, missing error handling, and release configuration gaps.
+
+STRICT SAFETY AND CHANGE RULES
+- Preserve the existing game, UI, gameplay balance, art, controls, account flow, saved progress, and working features.
+- Do not change working systems merely to make the audit look complete.
+- Do not remove dependencies or files without proving they are unused and checking all imports, scripts, build tooling, and runtime paths.
+- Never expose, print, commit, or copy secrets, passwords, SMTP credentials, Firebase service-account keys, API keys, tokens, or private environment values into client code or reports.
+- Never claim that malware has been completely ruled out. Report exactly what was scanned and what cannot be proven.
+- Do not run destructive database operations, reset user progress, overwrite production data, or send real messages to users during testing without explicit authorization.
+- Do not disable security rules, authentication checks, origin validation, rate limits, or other protections to make tests pass.
+- Do not install random packages or run untrusted scripts.
+- Back up or use version control before editing. Keep changes small, explain each one, and avoid unrelated refactoring.
+- If a task requires a physical phone, live account, external console permission, or unavailable secret, mark it BLOCKED / NEEDS MANUAL VERIFICATION. Do not fake the result.
+- Do not invent test results. Every PASS must include the command, test case, or observable evidence that supports it.
+
+PHASE 1 — RE-INSPECT THE CURRENT PROJECT
+1. Inventory the current project structure and identify the actual app entry points, package manager, scripts, build system, PWA configuration, server entry points, Firebase setup, email verification implementation, multiplayer storage, and Android/mobile layout code.
+2. Read the relevant source files and current walkthrough/audit report. Do not rely only on the previous report.
+3. Compare current code with the previous audit claims. Check whether any fixes were reverted, overwritten, bypassed, or only partially implemented.
+4. Search for TODO, FIXME, XXX, placeholder, mock, demo-only, disabled, not implemented, temporary, and hard-coded test values. Classify each result; do not automatically treat harmless comments or intentional demo content as bugs.
+5. Check every visible UI action and route against its implementation. Identify buttons, menus, settings, account actions, game modes, power-ups, rewards, revive, leaderboard, multiplayer, sound/music, pause/resume, restart, and exit flows that do not work or have no meaningful action.
+6. Inspect the current repository for accidentally committed build outputs, test artifacts, prompt files, logs, private configuration, and generated files that should not be part of the release.
+
+PHASE 2 — RESOLVE DEPENDENCY ADVISORIES SAFELY
+1. Run the current package manager's dependency audit and identify the exact installed package versions, advisory IDs, severity, affected dependency paths, and whether each issue affects production runtime or only development/build tooling.
+2. Specifically investigate the previously reported moderate glob/minimatch advisories and their dependency paths.
+3. Check whether safe compatible updates are available. Prefer the smallest compatible update that fixes the advisory without breaking Vite, Workbox, ESLint, Firebase tooling, or the lockfile.
+4. Do not blindly force-upgrade all dependencies, regenerate the entire lockfile, or use overrides/resolutions without verifying compatibility.
+5. After any dependency change, run install validation, audit again, type-check, lint, all relevant tests, and production build.
+6. If an advisory cannot safely be fixed, document the exact reason, exposure, workaround, and future action. Do not call it resolved.
+
+PHASE 3 — MULTIPLAYER PERSISTENCE DECISION
+1. Inspect how rooms, leaderboard entries, player stats, and any other multiplayer state are stored.
+2. Verify whether in-memory storage is intentional and acceptable for the current deployment.
+3. If durable persistence is needed for the intended product, propose a safe design first. Do not silently add a database or change the data model.
+4. If implementation is clearly required and can be done without risking existing user data, implement the smallest secure solution using the project's existing approved infrastructure.
+5. Enforce authentication/authorization, validation, rate limits, safe writes, and server authority. Never trust client-submitted race scores or privileged room settings.
+6. Test server restart behavior, duplicate submissions, reconnects, invalid users, concurrent updates, and failure/retry behavior.
+7. If persistence is intentionally deferred, document the consequence clearly: in-memory data may be lost on server restart.
+
+PHASE 4 — PWA, BUILD OUTPUT AND CONFIGURATION
+1. Inspect vite.config.ts and resolve the reported __dirname/configLoader:'native' warning if it still occurs. Use a compatible path approach and confirm all paths resolve correctly in both development and production.
+2. Inspect the development PWA glob warning. Confirm the intended dev and production output directories, service-worker inputs, glob patterns, and generated files. Fix only if the configuration is genuinely wrong.
+3. Inspect dist after a clean production build. Confirm manifest, service worker, icons, start URL, scope, display mode, theme colors, and offline behavior.
+4. Determine why public/assets/aistudio/*.txt files are copied into dist. If they contain internal prompts or development-only material, prevent unnecessary public distribution while preserving required app functionality. Verify the final output after the change.
+5. Check that secrets, source maps, local environment files, test fixtures, debug logs, and development-only assets are not unintentionally published.
+6. Verify cache strategy for HTML, hashed assets, API endpoints, WebSocket traffic, Firebase/Google authentication domains, and updates. Do not cache private or dynamic user data in a way that could expose it across accounts.
+7. Test service-worker update behavior and ensure users are not trapped on stale app versions.
+
+PHASE 5 — LIVE EMAIL AND FIREBASE VERIFICATION
+Perform safe checks only with already configured test accounts and approved test data.
+1. Verify email registration, verification email generation, SMTP connection handling, resend behavior, expiry, invalid/expired code handling, rate limiting, and verified/unverified access gating.
+2. Confirm the app does not reveal whether unrelated accounts exist and does not expose OTPs, passwords, or SMTP credentials in logs or client responses.
+3. Confirm live email delivery only if valid configuration and an authorized test inbox are available. Otherwise mark it BLOCKED and provide exact manual steps.
+4. Verify Firebase Authentication sign-up, sign-in, sign-out, email verification refresh, expired session handling, and account deletion behavior if implemented.
+5. Verify Firestore rules in the emulator or approved test environment. Test unauthenticated access, unverified accounts, cross-user reads/writes, unexpected fields, invalid values, and allowed owner operations.
+6. Verify cloud/local progress merging without overwriting higher progress, resetting createdAt, or duplicating rewards.
+7. Never write test data into real user accounts or production collections without permission. Record whether each test used emulator, staging, or production.
+
+PHASE 6 — ANDROID REAL-DEVICE CHECKLIST
+The project was previously identified as a responsive installable web/PWA rather than a native APK/AAB. Confirm the current project type and do not claim a native Android build exists unless it actually does.
+Prepare and execute what can be tested in browser emulation, then provide a concise manual checklist for a real Android phone:
+- Install/open from supported Android Chrome.
+- App launch, splash screen, standalone display, and app icon.
+- Portrait and landscape layouts, including small screens and short landscape height.
+- Status bar, camera cutout/notch, navigation bar, and safe-area spacing.
+- Touch input responsiveness, multi-touch behavior where used, scrolling/gesture conflicts, and accidental browser navigation.
+- Hardware/system Back behavior.
+- Pause/resume when app is backgrounded, screen is locked, or user switches apps.
+- Audio start/stop and browser autoplay restrictions.
+- Vibration fallback when unsupported.
+- Network loss, reconnect, offline relaunch, and service-worker update.
+- Authentication and email verification on a real device.
+- Performance, memory usage, heat, battery usage, and long play sessions.
+- Verify no horizontal overflow, clipped controls, inaccessible dialogs, or tiny touch targets.
+Use the actual available device/browser. If no physical Android device is connected, mark all physical checks NEEDS DEVICE and give step-by-step manual instructions. Do not report emulator checks as physical-device passes.
+
+PHASE 7 — FULL REGRESSION AND FEATURE VERIFICATION
+Run the existing test suites and add focused tests only where a real coverage gap exists. At minimum re-verify:
+- Main menu, intro, settings, account modal, login, registration, verification, logout.
+- Game start, input, physics, obstacle collision on every relevant obstacle side, gap clearance, high-speed collision/tunnelling, moving obstacles, falling, floor collision, and restart.
+- Hearts, hit recovery/recentering, grace period, one-time 100-coin revive, game-over, score freeze, and saved progress.
+- All game modes and mode-specific rules.
+- Power-ups, coins, rewards, goals, upgrades, cosmetics, unlocks, and shop transactions if present.
+- Audio/music controls and allowed embed URLs.
+- Pause/resume, visibility/background handling, browser Back, and responsive viewport changes.
+- Multiplayer matchmaking, room creation/join/leave, host controls, disconnect/reconnect, leaderboard, score validation, and server restart behavior.
+- Firebase sync and local storage recovery.
+- PWA install, update, offline fallback, and cache correctness.
+Do not assume a feature exists simply because it appears in the UI. Confirm implementation and test it.
+
+PHASE 8 — PERFORMANCE, ACCESSIBILITY AND QUALITY
+1. Measure production bundle size and identify unusually large assets or dependencies.
+2. Check startup time, repeated renders, memory leaks, animation frame cleanup, timers/listeners/socket cleanup, and unnecessary network requests.
+3. Optimize only measurable bottlenecks; preserve visual quality and gameplay timing.
+4. Check keyboard and screen-reader semantics where appropriate, visible focus, contrast, labels, dialog focus handling, and touch target sizes.
+5. Check browser console and server logs for errors, unhandled promise rejections, failed network requests, and noisy warnings.
+6. Verify mobile responsiveness at 320x640, 360x800, 412x915, and 800x360, plus any other useful sizes.
+
+PHASE 9 — FINAL VALIDATION
+After changes, run all relevant project commands that actually exist:
+- Clean production build.
+- TypeScript type-check.
+- Lint.
+- Game/physics/collision tests.
+- Multiplayer tests.
+- Developer-auth tests.
+- Email-verification tests.
+- Firebase validation and Firestore rules tests.
+- Dependency audit.
+- PWA output inspection.
+- Local server health/API checks.
+Do not invent scripts; inspect package.json first. If a command does not exist, state that it was unavailable.
+
+FINAL REPORT — REQUIRED FORMAT
+Create/update walkthrough.md with:
+1. Executive summary and exact project type (PWA/web app vs native Android).
+2. Every remaining item found, grouped by severity: Critical, High, Medium, Low, Informational.
+3. For each item: file/path, evidence, user impact, status (FIXED / VERIFIED / BLOCKED / DEFERRED / NOT APPLICABLE), exact change, and test evidence.
+4. Dependency audit table with advisory IDs, package paths, severity, runtime/dev classification, and resolution.
+5. Live Gmail/Firebase verification status, clearly distinguishing emulator/staging/production.
+6. Android device checklist with each item marked PASS or NEEDS DEVICE.
+7. Multiplayer persistence decision and restart behavior.
+8. PWA/build warnings and whether each is resolved.
+9. Full list of commands run and their actual results.
+10. Known limitations and anything requiring my manual action.
+11. A final list of files changed and why.
+
+FINAL RULE
+Do not say “100% bug-free”, “virus-free”, “fully secure”, or “fully Android verified”. State only what was actually inspected and tested. Fix confirmed safe issues, preserve all working features, and leave anything requiring device access, credentials, external permissions, or my decision clearly marked instead of pretending it is complete.

@@ -1,0 +1,470 @@
+# KITE ARCADE — ULTIMATE EDITION
+# MASTER DEVELOPMENT PROMPT — PHASE 3
+
+## 1. ROLE AND OBJECTIVE
+
+Act as a senior game developer, game designer, gameplay programmer, UI/UX designer, animation specialist, performance engineer and QA tester.
+
+Upgrade my EXISTING KITE-BASED ARCADE GAME into a polished, feature-rich, professional-quality arcade game. This is an upgrade to an existing project, NOT a request to build an unrelated new game.
+
+The main playable character is a KITE, not a bird. All gameplay, animations, customization, environments, physics and visual effects must be designed around kite flying. Never replace the kite with a bird.
+
+Inspect the existing project before editing. Understand its architecture, assets, controls, menus, game loop, physics, environment system, cyclone system and saving mechanism. If a feature already exists, improve it rather than rebuilding it. Preserve working functionality and saved progress.
+
+## 2. CRITICAL EXISTING FEATURES — PRESERVE AND IMPROVE
+
+My game already includes:
+
+### Day Mode
+Preserve the existing daytime environment and functionality. Improve graphics, lighting, clouds and animations without removing its original identity.
+
+### Night Mode
+Preserve the existing nighttime environment. Improve stars, moonlight, atmosphere and lighting without breaking gameplay.
+
+### Dust Mode
+Preserve the existing dust-themed environment, effects and gameplay. Improve particles, atmosphere and visibility.
+
+### Existing Cyclone Difficulty System
+Cyclones already appear when gameplay becomes harder. Preserve the existing activation mechanics and difficulty progression. Improve cyclone variations, animations, intensity, wind effects, warnings and survival challenges. Never create a conflicting second cyclone system. Cyclones must not create unavoidable collisions or impossible situations.
+
+### Existing Glowing Kite Customization
+Night mode already has a glowing-kite option. Players choose glowing kite colours in the menu. Preserve this exact functionality and enhance it with more colours, adjustable brightness, animated glow, rainbow/dual/gradient glow, glowing tails, live previews and saved preferences. The selected colour must appear correctly during night gameplay. Keep a default option and allow glow to be disabled. Do not remove, reset or break the existing menu.
+
+These five existing systems are non-negotiable. Inspect them before changing anything.
+
+# 3. COMPLETE FEATURE EXPANSION — 160 ADDITIONAL IDEAS
+
+Implement the following ideas, combining overlapping items into coherent systems rather than creating duplicates.
+
+## CATEGORY 1 — ADVANCED KITE PHYSICS
+1. Realistic kite swinging animations.
+2. Dynamic kite tilting based on wind.
+3. Different kite flight styles.
+4. Kite tail movement based on speed.
+5. Wind direction indicators.
+6. Wind strength meter.
+7. Sudden wind gusts.
+8. Turbulence zones.
+9. Air-current boost zones.
+10. Different handling characteristics for each kite.
+11. Kite momentum system.
+12. Smooth turning animations.
+13. Advanced kite rotation.
+14. Flight stability upgrades.
+15. Customizable kite handling sensitivity.
+
+Also provide natural kite movement, consistent frame-rate-independent physics, responsive controls, smooth transitions and balanced difficulty.
+
+## CATEGORY 2 — NEW WEATHER SYSTEMS
+16. Rain environment.
+17. Thunderstorm environment.
+18. Lightning visual effects.
+19. Fog environment.
+20. Snow environment.
+21. Rainbow environment.
+22. Strong wind environment.
+23. Gentle breeze environment.
+24. Changing cloud density.
+25. Weather transitions during gameplay.
+26. Dynamic sunset.
+27. Sunrise transitions.
+28. Meteor shower environment.
+29. Floating cloud obstacles.
+30. Weather prediction indicator.
+
+Weather must feel distinct, transition smoothly, affect gameplay only where appropriate, maintain obstacle visibility and integrate with existing day, night, dust and cyclone systems.
+
+## CATEGORY 3 — INDIAN KITE FESTIVAL FEATURES
+31. Makar Sankranti event.
+32. Uttarayan festival environment.
+33. Independence Day themed environment.
+34. Festival decorations.
+35. Traditional Indian kite designs.
+36. Special festival kite collection.
+37. Festival missions.
+38. Festival coin rewards.
+39. Limited-time festival shop.
+40. Festival leaderboard.
+
+Optional additions: colourful rooftop scenery, festival lights, banners, special event music and festival-exclusive cosmetic rewards. Keep cultural designs respectful and attractive.
+
+## CATEGORY 4 — ADVANCED KITE CUSTOMIZATION
+41. Custom kite patterns.
+42. Gradient kite colours.
+43. Rainbow kite design.
+44. Animated kite patterns.
+45. Metallic kite appearance.
+46. Transparent kite effects.
+47. Animated glowing borders.
+48. Multiple kite tail styles.
+49. Multiple tail lengths.
+50. Double-tail kites.
+51. Triple-tail kites.
+52. Custom tail colours.
+53. Custom particle trails.
+54. Kite name customization.
+55. Favourite kite selection.
+
+Build a complete customization interface with live previews, unlockable designs, saved selections, cosmetic categories, purchase validation and clear locked/unlocked states.
+
+## CATEGORY 5 — ADVANCED NIGHT MODE
+56. Adjustable glow brightness.
+57. Pulsating glow animation.
+58. Rainbow glow mode.
+59. Dual-colour glow.
+60. Gradient glow.
+61. Glowing kite-tail particles.
+62. Neon outline customization.
+63. Star-trail effect.
+64. Moonlight reflections.
+65. Glow colour presets.
+66. Custom glow intensity slider.
+67. Glow preview animation.
+68. Different glow effects for rare kites.
+69. Glow effects reacting to power-ups.
+70. Special constellation backgrounds.
+
+Preserve the existing glowing-kite colour menu. Ensure previews match gameplay, colours remain saved, a default glow exists, glow can be disabled and the kite remains visible.
+
+## CATEGORY 6 — ADDITIONAL GAME MODES
+71. Endless Wind Mode.
+72. Extreme Cyclone Mode.
+73. Weather Survival Mode.
+74. Festival Mode.
+75. Coin Rush Mode.
+76. No Power-Up Mode.
+77. One-Life Challenge.
+78. Random Environment Mode.
+79. Mystery Mode.
+80. Boss Rush Mode.
+
+Integrate these into the existing mode system. Every mode needs clear instructions, rules, appropriate scoring, suitable rewards and correct saving. Avoid duplicate menus.
+
+## CATEGORY 7 — SPECIAL GAMEPLAY EVENTS
+81. Golden coin rain.
+82. Bonus score gates.
+83. Temporary safe-flight zones.
+84. Moving cloud tunnels.
+85. Flying ring challenges.
+86. Floating treasure chests.
+87. Mystery reward boxes.
+88. Special bonus rounds.
+89. Random environmental events.
+90. Secret collectible objects.
+
+Events should be varied, fair and rewarding. Rare events should feel special without interrupting normal gameplay excessively.
+
+## CATEGORY 8 — COMPETITIVE KITE CHALLENGES
+91. Kite-versus-kite racing.
+92. Score competition against AI kites.
+93. Time-based flying races.
+94. Obstacle racing.
+95. Kite formation challenges.
+96. Survival competitions.
+97. Multiplayer score battles.
+98. Weekly tournament events.
+99. Personal-best ghost competitions.
+100. AI rival kite characters.
+
+AI competitors must move believably and fairly, with adjustable difficulty.
+
+## CATEGORY 9 — MULTIPLAYER AND SOCIAL FEATURES
+101. Private multiplayer rooms.
+102. Room codes.
+103. Invite friends.
+104. Online cooperative flying.
+105. Multiplayer coin challenges.
+106. Live player scoreboards.
+107. Friend leaderboards.
+108. Spectator mode.
+109. Player profile cards.
+110. Custom player names.
+111. Friend challenges.
+112. Multiplayer seasonal rankings.
+113. Team-based competitions.
+114. Match history.
+115. Player statistics comparison.
+
+Use a suitable backend and networking architecture where available. Synchronize player states, handle disconnections and reconnections, validate scores server-side, prevent duplicate rewards and protect user data. If no backend is available, implement a local AI alternative and prepare an integration point for future multiplayer. Never pretend local play is online multiplayer.
+
+## CATEGORY 10 — KITE COLLECTION AND PROGRESSION
+116. Kite rarity system.
+117. Common, rare, epic and legendary kites.
+118. Special unlockable festival kites.
+119. Hidden secret kites.
+120. Kite collection book.
+121. Collection completion rewards.
+122. Kite upgrade levels.
+123. Customizable kite frames.
+124. Unlockable tail animations.
+125. Special kite entrance animations.
+
+Clearly show rarity, unlock conditions and collection progress. Save collected kites and reward completed collections. Keep cosmetic upgrades separate from competitive advantages.
+
+## CATEGORY 11 — NEW ENVIRONMENTS AND MAPS
+126. Mountain world.
+127. City skyline world.
+128. Desert world.
+129. Snow mountain world.
+130. Fantasy cloud kingdom.
+131. Floating island world.
+132. Futuristic neon city.
+133. Magical forest.
+134. Golden sunset world.
+135. Northern lights world.
+
+Each world needs unique scenery, suitable music, environmental effects, obstacle designs, unlock requirements, a preview and smooth transitions. Do not replace existing day, night or dust environments.
+
+## CATEGORY 12 — ADVANCED CYCLONE SYSTEM
+136. Multiple cyclone sizes.
+137. Different cyclone colours.
+138. Rotating dust particles.
+139. Cyclone warning indicators.
+140. Cyclone intensity meter.
+141. Multiple cyclone patterns.
+142. Moving cyclone paths.
+143. Cyclone survival bonuses.
+144. Temporary wind protection power-up.
+145. Special extreme cyclone stages.
+
+These are improvements to the existing cyclone system, not a replacement. Preserve its activation logic and difficulty progression. Make cyclone movement readable, avoid impossible obstacle combinations, provide appropriate warnings and do not hide critical gameplay information.
+
+## CATEGORY 13 — PROFESSIONAL INTERFACE
+146. Animated main menu background.
+147. Interactive kite preview.
+148. Animated shop interface.
+149. Environment preview animations.
+150. Custom loading screens.
+151. Animated score counter.
+152. Achievement notifications.
+153. Player profile dashboard.
+154. Customizable HUD.
+155. Gameplay tutorial animations.
+
+All menus must be functional, responsive and visually consistent.
+
+## CATEGORY 14 — AUDIO AND IMMERSION
+156. Different wind sounds for each environment.
+157. Kite-tail flutter sounds.
+158. Cyclone ambience.
+159. Festival background music.
+160. Dynamic music that changes with difficulty.
+
+Also add coin, power-up, achievement, menu and game-over sounds; separate music and sound-effect volume; mute controls; and persistent audio preferences. Use original or properly licensed audio.
+
+# 4. THE PREVIOUS 25 CORE UPGRADES
+
+In addition to the 160 ideas above, implement these 25 core systems. Together, the feature catalogue contains 185 ideas.
+
+161. Collectible coin economy: collect, save, spend and earn coins through gameplay and missions.
+162. Complete power-up system: shield, wind boost, coin magnet, slow motion and double coins.
+163. Boss challenges: special milestone encounters with original designs and fair challenges.
+164. Dynamic environment progression: connect weather, environments and difficulty appropriately.
+165. Advanced obstacle generator: moving, rotating, disappearing and varied obstacles with fairness checks.
+166. Kite shop: unlock and customize different kite designs.
+167. Achievement system: track achievements, display progress and award rewards.
+168. Daily reward system: daily login rewards and streak tracking.
+169. Mission system: daily and general objectives with rewards.
+170. Seven core game modes: Classic, Time Attack, Challenge, Hardcore, Zen, Survival and Practice.
+171. Leaderboard: local records and online rankings when backend support exists.
+172. Ghost replay: recreate a previous best run using a transparent ghost kite.
+173. Instant restart and pause: pause, resume, restart and main menu navigation.
+174. Player statistics: track games, scores, coins, playtime and achievements.
+175. Visual effects: particles, animations, lighting, score effects and transitions.
+176. Audio system: background music, sound effects and volume settings.
+177. Offline support: keep core gameplay and local progression functional without internet.
+178. Cloud save: synchronize progress securely when a suitable backend is available.
+179. Mobile vibration: optional vibration feedback with user controls.
+180. Five additional world themes: underwater, jungle, volcanic, space and sky-themed environments, without replacing existing environments.
+181. Professional settings: sound, music, vibration, glow, effects, controls and progress settings.
+182. Mobile and desktop optimization: support touch, mouse, keyboard and responsive layouts.
+183. Performance optimization: improve rendering, object management, collision detection and memory usage.
+184. Balanced game economy: balance coin rewards, cosmetic prices, progression and unlock requirements.
+185. Quality assurance: test all systems, fix errors and verify existing features remain functional.
+
+# 5. UNIFIED GAME DESIGN REQUIREMENTS
+
+## A. Unified progression
+All systems should work together. Players earn coins, unlock kite designs and cosmetics, complete missions and achievements, participate in festival events, unlock worlds and face gradually increasing challenges. Avoid isolated features that do not interact with the rest of the game.
+
+## B. Balanced difficulty
+Base difficulty on current score, time survived, selected mode, environmental conditions, obstacle patterns and cyclone intensity. Do not increase every difficulty variable simultaneously. Maintain fair obstacle spacing and reaction time.
+
+## C. Original visual identity
+Develop a recognizable visual style with the kite as the central character. Use beautiful colours, smooth animations, clear gameplay visuals, original designs, consistent interfaces and suitable lighting. Avoid clutter and excessive effects.
+
+## D. Fair progression
+Keep core gameplay accessible through normal play. Use coins and achievements for cosmetic progression. Do not introduce mandatory real-money purchases or pay-to-win mechanics.
+
+# 6. IMPLEMENTATION ROADMAP
+
+Do not change the entire project in one uncontrolled operation. Inspect first, then implement in phases.
+
+### PHASE 0 — PROJECT AUDIT
+Inspect the complete project. Identify its framework, architecture, game loop, kite physics, collision detection, obstacle generation, day/night/dust modes, cyclone system, glowing-kite customization, menus, settings and saving mechanism.
+
+Create an inventory marking each feature:
+- Already implemented.
+- Needs improvement.
+- Not implemented.
+- Requires backend.
+- Requires external assets.
+
+Do not edit code until this audit is complete.
+
+### PHASE 1 — CORE GAMEPLAY AND PHYSICS
+Improve kite movement, physics, wind, obstacles, power-ups and gameplay fairness. Test the core game.
+
+### PHASE 2 — WEATHER AND ENVIRONMENTS
+Expand day, night and dust. Add weather conditions, transitions and new worlds. Preserve existing environment selection and saved settings.
+
+### PHASE 3 — CYCLONE AND SPECIAL EVENTS
+Upgrade the existing cyclone system. Add extreme cyclone challenges, special events, weather survival and bonus rounds.
+
+### PHASE 4 — KITE CUSTOMIZATION
+Expand kite designs, colours, tails, patterns, particles and night glow customization. Preserve the existing glowing-kite colour menu.
+
+### PHASE 5 — COINS, SHOP AND PROGRESSION
+Implement coin economy, kite shop, rarity, collections, unlocks and balanced rewards.
+
+### PHASE 6 — MISSIONS AND ACHIEVEMENTS
+Add missions, daily rewards, achievements, streaks and event rewards.
+
+### PHASE 7 — GAME MODES AND CHALLENGES
+Implement additional modes, AI rivals, boss challenges and competitive challenges.
+
+### PHASE 8 — LEADERBOARD AND MULTIPLAYER
+Implement local records first. Add online features only when supported by a suitable backend.
+
+### PHASE 9 — UI, AUDIO AND IMMERSION
+Polish menus, animations, audio, vibration and player statistics.
+
+### PHASE 10 — OFFLINE, SAVING AND OPTIMIZATION
+Improve local persistence, offline support, cloud integration where available and performance.
+
+### PHASE 11 — COMPLETE TESTING
+Test all implemented features together. Fix bugs before delivery.
+
+# 7. TECHNICAL AND DEVELOPMENT RULES
+
+1. Never replace the existing game with an unrelated implementation.
+2. Never replace the kite with a bird.
+3. Never remove existing day, night or dust modes.
+4. Never remove the existing cyclone difficulty system.
+5. Never remove glowing-kite colour selection.
+6. Never reset saved progress unnecessarily.
+7. Reuse existing systems where appropriate.
+8. Avoid unnecessary dependencies.
+9. Use maintainable and reusable architecture.
+10. Separate gameplay, UI, physics, audio, saving and progression logic appropriately.
+11. Prevent duplicate game loops and event listeners.
+12. Handle errors and storage failures gracefully.
+13. Keep the game playable throughout development.
+14. Use original or properly licensed assets.
+15. Make all buttons functional.
+16. Do not leave placeholder implementations for promised features.
+17. Do not claim an online service works without testing it.
+18. Do not invent backend credentials or API keys.
+19. Implement offline alternatives where possible.
+20. Test each phase before moving to the next.
+
+If the project is too large for the available context or implementation time, continue in smaller phases. Maintain a development checklist and record completed and remaining features. Do not silently omit features.
+
+# 8. COMPLETE QUALITY ASSURANCE CHECKLIST
+
+Test all of the following:
+
+### Existing systems
+- Day mode.
+- Night mode.
+- Dust mode.
+- Cyclone activation.
+- Cyclone difficulty progression.
+- Glowing-kite option.
+- Glow colour selection.
+- Glow colour persistence.
+
+### Gameplay
+- Kite physics.
+- Kite rotation.
+- Tail animation.
+- Wind effects.
+- Collision detection.
+- Obstacles.
+- Coins.
+- Power-ups.
+- Boss encounters.
+- Difficulty progression.
+
+### Progression
+- Kite purchases.
+- Unlocks.
+- Rarity.
+- Collection book.
+- Achievements.
+- Missions.
+- Daily rewards.
+- Festival events.
+- World progression.
+
+### Modes
+- Classic.
+- Time Attack.
+- Challenge.
+- Hardcore.
+- Zen.
+- Survival.
+- Practice.
+- New additional modes.
+
+### Social features
+- Local leaderboard.
+- Online leaderboard if supported.
+- AI rivals.
+- Ghost replay.
+- Multiplayer if supported.
+- Match history if supported.
+
+### Technical quality
+- Saving and loading.
+- Offline operation.
+- Cloud synchronization if supported.
+- Audio and vibration.
+- Mobile and desktop responsiveness.
+- Performance.
+- Browser refresh.
+- Repeated restarts.
+- Memory usage.
+
+Fix critical bugs and verify existing functionality after every major phase.
+
+# 9. FINAL DELIVERY REPORT
+
+After implementation, provide:
+1. Complete list of implemented features.
+2. Features that already existed and were preserved.
+3. Features that were improved.
+4. Features newly implemented.
+5. Features not implemented and why.
+6. Files created.
+7. Files modified.
+8. Bugs discovered and fixed.
+9. Performance improvements.
+10. Testing results.
+11. Backend or external service requirements.
+12. Instructions for running the game.
+
+Do not claim full completion if features remain incomplete.
+
+# 10. FINAL OBJECTIVE
+
+Create the ULTIMATE KITE ARCADE GAME.
+
+It should have beautiful kite flying, advanced kite physics, dynamic weather, day/night/dust environments, advanced cyclones, glowing kite customization, Indian kite festivals, extensive customization, new environments, multiple game modes, coins and power-ups, kite collection and progression, missions and achievements, special events, AI competitors, leaderboards, multiplayer where supported, ghost replay, professional animations, immersive audio, reliable saving and excellent mobile and desktop performance.
+
+The game should feel like a complete, polished, original arcade product rather than a simple endless-flying prototype.
+
+MOST IMPORTANT:
+My existing kite game is the foundation. Inspect it first. Preserve everything that works. Improve existing features. Implement new features systematically. Test every phase. Fix errors. Deliver the actual working upgraded game.
+
+Do not stop after providing a plan, feature list or sample code. Build the real game inside my existing project.

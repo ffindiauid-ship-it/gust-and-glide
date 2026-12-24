@@ -1,0 +1,1337 @@
+GOOGLE AI STUDIO — PROFESSIONAL EXPANDED MASTER PROMPT ORIGINAL
+ONE-TOUCH FLYING ARCADE GAME Implementation specification, design brief,
+engineering requirements, and QA plan
+
+USAGE Attach or paste this document into Google AI Studio while the
+intended project is open. Ask the model to inspect the existing
+workspace and implement the game. The prompt is intentionally detailed,
+but no prompt can guarantee a perfect result in one generation. Let the
+model work in stages, run the preview, and ask it to fix any specific
+errors shown.
+
+IMPORTANT SIZE NOTE Google AI Studio’s accepted input size depends on
+the selected Gemini model and the total conversation context. Google’s
+model documentation lists a 1,048,576-token input limit for Gemini 3.8
+Flash, but other models and product surfaces may differ, and
+conversation history also uses context. A prompt does not need to fill
+the entire context window to be effective. Leaving room for the model’s
+reasoning, code output, and follow-up fixes is usually better than
+filling every available token. Check the selected model’s current limit
+in AI Studio.
+
+ORIGINALITY This project may use the broad genre mechanic of a character
+flying through gaps in moving obstacles. It must use original branding,
+character art, environment, obstacle art, UI, and audio. Do not
+reproduce the Flappy Bird title, bird, pipes, logo, screenshots, or
+other protected assets.
+
+PROJECT DIRECTIVE AND SUCCESS DEFINITION
+
+You are responsible for delivering a finished, playable, original arcade
+game inside the Google AI Studio project workspace. Treat this as an
+implementation task, not a brainstorming exercise. Inspect the workspace
+first, understand the framework and existing files, then make the
+smallest coherent set of changes that produces a complete game. Do not
+discard useful starter code, configuration, package files, build
+scripts, or working components merely because you prefer a different
+structure. Preserve the environment’s conventions unless there is a
+clear technical reason not to.
+
+The finished result must be playable from the project’s normal preview
+or run action. A screenshot, static mock-up, code snippet, pseudocode,
+design proposal, or list of future tasks is not an acceptable final
+result. Implement the actual game, launch it, inspect it, test it, and
+repair problems you discover. If a particular test cannot be performed
+in the available environment, identify that limitation honestly rather
+than claiming success.
+
+The game should capture the broad appeal of a simple one-input flying
+obstacle arcade game: immediately understandable controls, short
+attempts, clear feedback, escalating challenge, and a satisfying restart
+loop. It must have its own identity. Do not use the Flappy Bird name,
+its bird character, its distinctive pipes, copied screen layouts, logos,
+sound recordings, sprites, or other protected expression. Create a new
+title, character, setting, obstacle designs, palette, typography, and
+sound language. The design may use the general idea of a character
+flying through openings in moving obstacles, but every creative asset
+and presentation should be original.
+
+Success means that a first-time player can open the game, understand the
+controls within seconds, start a run, play reliably on a phone or
+computer, earn points for passing obstacles, understand why a run ended,
+and immediately start again. Technical correctness, fairness,
+responsiveness, accessibility, and visual clarity are more important
+than adding a large number of decorative features.
+
+PRODUCT VISION AND CREATIVE DIRECTION
+
+Create a bright, polished, friendly arcade experience with a distinctive
+visual hook. Choose an original title that is short, memorable, easy to
+read, and suitable for a small mobile screen. Invent a character with a
+recognizable silhouette and a simple personality. The character might be
+a tiny wind-powered explorer, a floating seed, a paper glider creature,
+a glowing sky sprite, or another original concept. Pick one concept and
+apply it consistently; do not mix unrelated visual ideas.
+
+Build a coherent world around that concept. Define a primary
+environment, a small supporting palette, a background treatment,
+obstacle materials, ground details, and a consistent visual hierarchy.
+The player character must remain visually distinct from the background
+and obstacles. Important gameplay elements must remain readable even
+when the screen is small or the scene is moving quickly.
+
+The game should feel lively without being visually noisy. Use subtle
+motion in the background, a little character animation, and brief
+feedback effects. Never let decoration conceal an obstacle gap, hide the
+character, obscure the score, or reduce the player’s ability to judge a
+collision. Avoid flashing effects, intense screen shake, rapidly
+strobing patterns, or unnecessarily aggressive visual effects. Include a
+reduced-motion setting if practical.
+
+Create a compact design system: define colors, spacing, corner radii,
+type scale, button treatment, panel treatment, and animation timing.
+Reuse these choices rather than styling every element independently.
+Ensure text and controls have sufficient contrast. Use a clear, friendly
+font stack with robust fallbacks; do not depend on a remote font being
+available for the game to work.
+
+PLATFORM, FRAMEWORK, AND PROJECT DISCOVERY
+
+Before editing, inspect all project files and identify the current
+application framework, entry point, routing arrangement, styling system,
+asset directory, package manager, available dependencies, and preview
+command. Read the existing package manifest and relevant source files.
+Do not assume the project is empty. Do not overwrite files blindly.
+
+If the workspace already uses React, TypeScript, Vite, or another
+framework, implement the game in that framework and use its existing
+conventions. If it is a simple HTML/CSS/JavaScript project, retain that
+approach. Prefer Canvas 2D for a continuously animated 2D playfield,
+with ordinary DOM elements for menus, buttons, settings, and accessible
+text. A framework-based implementation may wrap the canvas in a
+component, but the animation loop and game state should remain organized
+and testable.
+
+Avoid adding a large game engine or dependency unless the project
+already uses one or the need is compelling. A small arcade game should
+not require a heavy runtime. If adding a dependency, explain why it is
+necessary and verify that installation and build work. Do not remove
+dependencies or scripts that the existing project needs.
+
+Keep assets local or draw them procedurally. A failed image, audio, or
+font network request must not prevent the game from loading. Provide
+graceful fallbacks for missing assets. Keep source files logically
+separated where appropriate, but do not create needless layers or
+abstractions. Make sure the project can be run using the environment’s
+existing instructions.
+
+GAMEPLAY LOOP AND PLAYER CONTRACT
+
+The game is a 2D endless side-scrolling arcade game. The character
+remains within a defined play area while the world and obstacles move
+horizontally from right to left. The character is affected by gravity. A
+valid player action applies an upward impulse. The player aims to travel
+through the opening in each obstacle pair without touching the obstacle
+surfaces or the playfield boundaries.
+
+Use an explicit game state model. At minimum include INITIALIZING,
+READY, PLAYING, PAUSED, and GAME_OVER. If PAUSED is omitted, remove all
+pause UI and key hints rather than showing a non-functional control.
+Each state must have defined permitted inputs and update behavior. The
+title and game-over overlays must prevent gameplay updates from
+continuing behind them.
+
+On initial load, show a ready screen. The game must not begin
+unexpectedly before the player has chosen to start or made a clearly
+defined start input. Show a short instruction such as “Tap to rise •
+Pass through the openings”. The first action should transition to
+gameplay and apply the first upward impulse in a predictable way. Avoid
+requiring the player to tap twice to begin unless the interface clearly
+explains that behavior.
+
+During gameplay, the character advances through the world automatically.
+A tap, click, Space key, or Arrow Up key gives one upward impulse.
+Releasing the input allows gravity to act normally. Do not make the
+player hold a button to fly continuously. Prevent one physical touch
+from being interpreted as several separate flaps because both pointer
+and click events fired.
+
+Each obstacle pair can award one point only. Award the point when the
+character has safely crossed the pair’s scoring plane. Store a scored
+flag on the obstacle pair or its stable identifier. Do not award points
+merely because an obstacle moved off-screen. Do not award points if the
+player has already collided or the game is over. The displayed score
+must match the authoritative game score.
+
+A collision ends the current run. Freeze or stop active gameplay
+updates, show a clear game-over presentation, display the final score
+and best score, and provide a working restart action. Restart must reset
+all run-specific values and recreate a fair initial world. It must not
+erase the saved best score or leave old obstacles, timers, particles,
+key listeners, or animation loops active.
+
+PHYSICS MODEL AND MOVEMENT TUNING
+
+Use a predictable physics model. Represent the character’s vertical
+position and velocity in world units. Each update applies gravity to
+vertical velocity, then updates position. A flap input sets or adds a
+carefully tuned upward velocity impulse. Decide whether the impulse
+replaces vertical velocity or adds to it; choose the behavior that feels
+consistent and document it in code. Avoid allowing repeated rapid inputs
+to create unbounded upward acceleration.
+
+Use delta time or a fixed simulation step so the game behaves
+consistently across different refresh rates. Clamp unusually large frame
+deltas after tab suspension or device slowdown. If using a fixed-step
+accumulator, cap the number of catch-up steps to avoid a spiral of
+death. Never let a long frame pause cause the character to jump through
+an obstacle without collision checks.
+
+Tune gravity, flap strength, terminal downward speed, horizontal scroll
+speed, character size, and gap size together. Do not choose arbitrary
+extreme values. Play several runs and adjust the values until the
+character responds immediately but still requires timing. Keep the
+character’s vertical speed within sensible bounds. A subtle rotation can
+follow vertical velocity, but clamp the rotation so the character never
+spins wildly or becomes hard to read.
+
+Use a fair collision shape. A circular or rounded-rectangle hitbox
+slightly smaller than the visible character can make collisions feel
+forgiving. The hitbox should still correspond reasonably to the
+character’s body. Make collision calculations use consistent world
+coordinates and account for the obstacle’s actual collision region, not
+its decorative trim.
+
+Keep the character’s movement visually smooth. If the game uses
+interpolation, separate simulation coordinates from rendered
+coordinates. Do not let visual smoothing make the displayed character
+appear to pass through an obstacle when the simulation has already
+registered a collision.
+
+OBSTACLE DESIGN AND PROCEDURAL GENERATION
+
+Design original obstacle pairs that belong to the chosen world. They
+could be floating stone gates, tall garden stems, cloud columns, hanging
+lantern structures, or another visually coherent object. They must read
+clearly as solid surfaces with a safe opening between them. Decorative
+elements must not imply a collision area that differs confusingly from
+the real hitbox.
+
+Generate obstacle pairs just outside the right edge of the visible
+playfield. Move them left at the world scroll speed. Each pair has a top
+boundary, bottom boundary, opening center, opening height, unique
+identity, and scored state. Store all required data together so
+movement, collision, rendering, and scoring refer to the same pair.
+
+Choose opening centers within a safe vertical range. Account for the
+character’s radius, the ceiling, the ground, and the amount of vertical
+space required to approach and pass the opening. Avoid generating
+openings so close to the ceiling or floor that they are technically open
+but practically impossible. Keep obstacle intervals large enough for the
+player to react and recover.
+
+Randomness must be constrained. Use a fair generation algorithm that
+considers the previous opening position and limits the maximum vertical
+shift between consecutive openings. Do not produce a sequence that
+requires impossible instantaneous movement. Avoid repeated patterns that
+feel mechanical, but do not use unconstrained random placement.
+Difficulty may increase gradually through a modest change in speed, gap
+size, or horizontal spacing. Prefer changing one or two parameters
+slowly rather than making all parameters harder at once.
+
+Use minimum and maximum values for obstacle speed, gap height, spacing,
+and vertical movement. Enforce these limits centrally. Make the initial
+difficulty forgiving enough for a new player to learn. Let challenge
+increase gradually after the player has demonstrated progress. Keep a
+ceiling on difficulty so the game remains playable. Ensure obstacle
+removal happens only after a pair has fully left the visible area and is
+no longer needed for collision or scoring.
+
+COLLISION DETECTION AND GAME-OVER RULES
+
+Implement collision checks between the player’s hitbox and the top and
+bottom portions of every relevant obstacle pair. Also check ceiling and
+ground boundaries. A collision should be deterministic and should not
+depend on whether a decorative image has transparent pixels. The
+collision geometry must be explicit in the game data.
+
+For a circular player hitbox, use circle-versus-rectangle checks or an
+equivalent robust method. For a rectangular or rounded player, use an
+appropriate axis-aligned or simplified shape. Check all obstacles that
+could overlap the character during the current update. If the player
+moves quickly, use substeps or swept collision checks where needed to
+prevent tunneling.
+
+The floor and ceiling must have clear boundaries. If the game design
+allows a small visual margin, make the collision boundary consistent
+with what the player sees. On collision, transition to GAME_OVER once.
+Do not repeatedly trigger game-over effects on every subsequent frame.
+Stop score updates and obstacle progression. Play the collision sound at
+most once. Trigger any visual feedback once, then display the results
+panel.
+
+Avoid unfair edge cases: do not spawn an obstacle overlapping the
+player; do not create a gap smaller than the configured safe minimum; do
+not allow a scoring event to happen on the same update as a fatal
+collision; and do not let the player restart while the old run continues
+in the background.
+
+SCORING, BEST SCORE, AND PROGRESSION
+
+The run score begins at zero. A successfully cleared obstacle pair adds
+exactly one point. Use a single scoring event per obstacle identity.
+Update the score display immediately after the authoritative score
+changes. Provide a short, tasteful visual response such as a small
+number pop, a soft sparkle, or a brief scale animation.
+
+Store the best score using localStorage if available. Wrap storage
+access in try/catch because browser privacy settings, embedded previews,
+or restricted environments may block storage. Validate the stored value
+before using it. If storage fails, the game must continue normally with
+a session-only best score. Never make a storage failure fatal.
+
+On a new run, reset current score to zero but retain best score. If the
+new score exceeds the previous best, update the stored best score safely
+and show a small “New best” indication on the results screen. Do not
+claim that a score is saved permanently if storage is unavailable.
+
+Difficulty progression should be gradual and transparent. Define score
+thresholds and small parameter adjustments. Avoid abrupt jumps. Do not
+make the game impossibly difficult at high scores. Consider a maximum
+speed and minimum opening size. If adding milestones, keep them cosmetic
+or modest and do not interrupt play with modal dialogs.
+
+ART DIRECTION, BACKGROUND, AND WORLD DETAIL
+
+Create the background using layered shapes, gradients, and simple
+locally available assets. A far layer may contain distant hills,
+floating islands, soft clouds, stars, or silhouettes. A middle layer can
+move at a slower parallax speed. A foreground ground strip can move at
+the same or a slightly different speed from obstacles. Keep the
+background subtle enough that obstacles remain the main visual focus.
+
+The character should have a readable silhouette at small sizes. Use a
+small number of shapes and colors. Add a gentle idle animation on the
+ready screen, such as bobbing or blinking. During flight, use a
+restrained wing, fin, scarf, or glow animation that suits the character
+concept. Do not animate the character in a way that changes its hitbox
+unpredictably.
+
+Obstacle designs should have consistent visual weight. Use edge
+highlights, shadows, or simple texture details to communicate depth, but
+keep the actual collision surface visually obvious. The opening should
+be easy to identify. The floor should visually separate the playable
+region from the off-screen world.
+
+Use a restrained palette with one primary accent color for the
+character, one or two obstacle colors, and a quiet background palette.
+Avoid low contrast between the player and the background. Keep the score
+readable over any background; use a subtle backing plate or shadow if
+necessary. Do not use copyrighted logos, characters, sprites,
+screenshots, or recognizable copied artwork.
+
+ANIMATION, PARTICLES, AND FEEDBACK
+
+Animations should be brief, purposeful, and inexpensive. Use
+requestAnimationFrame for the main visual loop. Use elapsed time or
+normalized progress for animation so effects do not change speed with
+frame rate. Avoid starting new independent animation loops each time the
+player flaps or restarts.
+
+Possible feedback includes a small character squash-and-stretch on flap,
+a slight rotation based on velocity, a few tiny particles on a
+successful score, a short highlight around the score, and a brief
+transition when changing screens. On collision, a restrained impact
+effect may be used. Keep the screen readable throughout.
+
+Particles must have a fixed maximum count, a lifetime, and a cleanup
+rule. Do not let particle arrays grow forever. If the device is slow,
+reduce or disable optional particles. Provide a reduced-motion option
+that turns off nonessential movement, screen shake, and large
+transitions while preserving important feedback.
+
+Do not use flashing or rapid strobing. Avoid strong camera shake that
+makes the game uncomfortable or obscures obstacle positions. The
+animation must never delay input handling or collision simulation.
+
+USER INTERFACE AND SCREEN DESIGN
+
+Create a polished title screen with the game title, a brief one-line
+description, a character preview, a Start button, and a compact controls
+hint. The Start button must be a real accessible button. The player
+should be able to start using the button or a clearly documented
+keyboard/touch action.
+
+During play, show the current score in a prominent, stable location. Add
+a pause control only if pause is fully implemented. Make the pause
+control large enough to tap and ensure it does not overlap the
+playfield’s critical obstacle path. Keep the UI minimal while the player
+is actively playing.
+
+The pause screen, if included, must freeze the simulation and show
+Resume and Restart controls. The game must not continue updating while
+paused. The pause state must handle browser visibility changes safely.
+If the page becomes hidden, pause or safely suspend the game; on return,
+do not simulate a huge elapsed time.
+
+The game-over screen should show “Run complete” or another fitting
+original phrase, final score, best score, and a clear Play Again button.
+If the best score was beaten, show a small celebratory label. Provide a
+Home or Menu action if practical. Every visible control must work.
+
+Use semantic HTML for controls and overlays. Keep focus visible for
+keyboard users. Use sensible heading levels and accessible labels.
+Ensure text remains readable at common phone sizes. Avoid putting
+essential instructions only inside a graphic.
+
+INPUT HANDLING FOR TOUCH, MOUSE, AND KEYBOARD
+
+Support touch and pointer input on mobile and mouse input on desktop.
+Prefer Pointer Events where they are supported, and prevent duplicate
+activation from overlapping pointer and click handlers. Use a single
+input abstraction that translates physical input into a game action.
+Avoid scattering direct event logic across many components.
+
+Support Space and Arrow Up for flap while playing. Enter or Space may
+start from the ready screen and restart from the game-over screen,
+provided the behavior is consistent and documented. Escape or P may
+pause and resume only if pause exists. Ignore repeated keydown events
+where they would cause unwanted rapid flaps. Do not prevent normal
+keyboard behavior when the game is not focused or when the user is
+interacting with a text input.
+
+When gameplay has focus, prevent Space from scrolling the page. Prevent
+accidental page scrolling or zooming during active touch play without
+disabling ordinary page navigation everywhere. Use appropriate
+touch-action CSS on the game surface. Do not disable accessibility zoom
+globally. Keep the canvas and buttons usable by keyboard and assistive
+technologies.
+
+Make touch targets comfortably sized. Do not require precise tapping on
+a tiny icon. If the player taps the playfield, interpret it as a flap
+only while PLAYING. On the title and game-over screens, route the action
+to the intended state transition rather than accidentally applying a
+gameplay impulse.
+
+AUDIO DESIGN AND BROWSER AUDIO SAFETY
+
+Provide optional original sound effects for flap, score, collision, and
+button feedback. Use simple synthesized tones or original locally
+included sounds. Do not copy audio from existing games or use unlicensed
+music. The game must remain completely playable when audio is muted,
+unavailable, or blocked by browser autoplay rules.
+
+Create an audio manager with a clear enabled/muted state. Initialize or
+resume an AudioContext only after a user gesture when required by the
+browser. Handle rejected playback promises and missing audio APIs
+without throwing errors. Keep sound effects short and not excessively
+loud. Avoid repetitive sounds that become irritating. The mute toggle
+must work immediately and reflect its state visually and accessibly.
+
+Do not make music essential to understanding the game. If background
+music is included, keep it optional, original, and low volume. Respect
+the user’s mute choice across state changes during the current session.
+Persistent audio preference storage is optional and must fail safely.
+
+RESPONSIVE DESIGN AND DEVICE SUPPORT
+
+Design portrait-first for phones, but support landscape and desktop
+layouts. The game should remain centered and visually balanced. Use a
+logical internal game coordinate system and scale the canvas to the
+available display area without stretching the character or obstacles.
+Handle device pixel ratio so the canvas is crisp on high-density
+screens, while capping extreme pixel ratios if rendering becomes
+expensive.
+
+When the viewport changes, recalculate the canvas dimensions and
+rendering scale. Preserve the current game state and world positions as
+sensibly as possible. Do not reset a run unexpectedly just because the
+user rotated the device. If a particular orientation is strongly
+preferred, show a small helpful hint rather than breaking the game.
+
+Account for mobile safe areas and browser chrome. Ensure buttons do not
+sit under notches or system UI. Do not assume a fixed screen width or
+height. Test at narrow phone widths, medium tablet widths, and desktop
+dimensions. The game must not overflow horizontally or produce
+accidental page scrollbars.
+
+Use CSS layout for the surrounding interface and canvas rendering for
+the playfield. Keep the visual coordinate system stable. Make text wrap
+cleanly and buttons remain reachable on short screens. If the screen is
+too short, adjust panel spacing and scale rather than hiding critical
+controls.
+
+ACCESSIBILITY AND COMFORT
+
+Use high-contrast text and controls. Do not communicate state using
+color alone; pair color with labels, icons, or shape changes. Provide
+accessible names for icon-only buttons. Make keyboard focus visible. Use
+semantic buttons instead of clickable generic containers wherever
+possible.
+
+Respect reduced-motion preferences when available. Avoid flashing
+effects. Do not make sound mandatory. Allow mute. Keep gameplay
+instructions short and direct. Ensure the game can be played with
+keyboard alone and touch alone. Avoid tiny controls and overly dense
+settings panels.
+
+The game should be friendly and suitable for a broad audience. Do not
+include user tracking, account creation, chat, social sharing that
+exposes personal information, advertisements, purchases, or unnecessary
+permissions. Do not request location, contacts, microphone, camera, or
+unrelated device access.
+
+GAME ARCHITECTURE AND DATA OWNERSHIP
+
+Organize the code around clear responsibilities. A practical
+architecture may include configuration constants, a game controller or
+state machine, player physics, obstacle management, collision helpers,
+renderer, input manager, audio manager, score persistence, and UI
+components. Use the architecture that fits the existing project rather
+than imposing a complicated framework.
+
+Keep one authoritative owner for each important value. The game
+controller should own state, score, difficulty, and the active run
+lifecycle. The player object should own its position and velocity.
+Obstacle objects should own their geometry and scored state. The
+renderer should read state and draw it; it should not secretly change
+gameplay values. The input manager should translate events into actions;
+it should not directly mutate many unrelated objects.
+
+Separate update logic from rendering. Update should advance simulation,
+handle collisions, and process scoring. Render should draw the current
+state without changing it. Avoid hidden side effects in drawing code.
+Use pure helper functions for collision tests, coordinate conversions,
+difficulty calculations, and obstacle generation where practical.
+
+Use descriptive names and consistent units. Centralize tunable
+configuration values. Avoid unexplained magic numbers. Avoid unnecessary
+global variables. Clean up listeners and resources when a component
+unmounts or the game is destroyed. Ensure a restart reuses the same game
+controller or cleanly disposes the old one rather than accumulating
+loops and listeners.
+
+PERFORMANCE AND RESOURCE MANAGEMENT
+
+Aim for smooth animation on ordinary modern mobile devices. Use
+requestAnimationFrame and keep per-frame work bounded. Avoid expensive
+layout reads and writes in the animation loop. Do not update large
+sections of the DOM every frame. Keep rapidly changing score text
+updates limited to actual score changes.
+
+Reuse simple drawing paths and avoid unnecessary object creation in hot
+loops. Remove off-screen obstacles and expired particles. Cap the number
+of particles and decorative objects. If using images, load them once and
+reuse them. Provide fallbacks if image loading fails. Do not repeatedly
+create audio contexts or event listeners.
+
+Handle tab visibility changes. Pause the simulation or suspend updates
+when the page is hidden. On return, reset timing references so the
+character does not jump forward. Handle resize and orientation events
+without registering duplicate listeners. Avoid memory leaks during
+repeated restarts.
+
+If performance is poor, prioritize the game loop, collision reliability,
+and input responsiveness. Reduce optional particles, background layers,
+or shadows before reducing core gameplay quality. Never make obstacle
+collision less accurate as a performance shortcut.
+
+ERROR HANDLING AND ROBUSTNESS
+
+The game must fail gracefully. If local storage is unavailable, continue
+with an in-memory best score. If audio is unavailable, continue
+silently. If an optional asset fails, draw a fallback shape. If the
+browser does not support an optional API, skip that feature without
+crashing. Do not swallow serious programming errors silently; log useful
+development diagnostics where appropriate.
+
+Validate dimensions and numeric configuration. Prevent NaN or infinite
+values from entering physics calculations. Ensure delta time is finite
+and bounded. Clamp score and difficulty inputs to expected ranges.
+Ensure the game can recover from a resize, pause, or restart without
+corrupting state.
+
+Do not leave empty event handlers, dead controls, placeholder screens,
+fake loading indicators, or TODO comments in features presented as
+complete. If a feature is intentionally omitted, remove its UI
+affordance or explain the limitation in the final report.
+
+DETAILED TEST PLAN: INITIALIZATION AND STATES
+
+Test initialization from a fresh page load. Confirm that all required
+assets or procedural graphics are ready, the canvas dimensions are
+valid, and the ready screen appears. Confirm that the game does not
+start moving obstacles before the start action. Confirm that the title
+screen is not covered by a transparent overlay that blocks interaction.
+
+Test the READY-to-PLAYING transition using the Start button, touch,
+mouse, Space, and Enter where supported. Confirm that only one
+transition occurs for one physical input. Confirm that the first flap
+impulse is applied exactly as designed. Confirm that title-screen input
+does not trigger a second unexpected action.
+
+If pause is included, test pause from keyboard and button. Confirm that
+character position, obstacle positions, score, and simulation time
+remain frozen while paused. Test resume. Test restarting from pause.
+Test browser tab hiding and returning. Confirm that no large time jump
+occurs.
+
+Test GAME_OVER. Confirm that the game transitions only once, the score
+stops changing, and collision sound/effects are not repeatedly
+triggered. Confirm that final score and best score are correct. Test
+Play Again several times in succession and confirm that no duplicate
+loops, listeners, obstacles, or effects accumulate.
+
+DETAILED TEST PLAN: PHYSICS, COLLISION, AND FAIRNESS
+
+Test gravity with no input and confirm that the character descends
+smoothly. Test a single flap and confirm that the character rises with a
+predictable impulse, then falls again. Test repeated flaps at ordinary
+intervals. Test rapid repeated input and confirm that velocity remains
+bounded. Test the top and bottom boundaries.
+
+Test collisions against the upper obstacle and lower obstacle. Test
+passing through the center of an opening. Test near-edge passes to
+confirm that the hitbox feels fair and matches the visual character.
+Test collision at different frame rates if possible. Test a long frame
+delay and confirm that the player cannot tunnel through an obstacle.
+
+Inspect procedural obstacle sequences. Confirm that gaps remain inside
+safe vertical bounds. Confirm that consecutive gaps do not jump beyond
+the configured maximum. Confirm that there is adequate horizontal
+spacing. Confirm that no obstacle spawns on top of the character. Play
+enough runs to encounter a variety of generated layouts.
+
+Test scoring. Confirm that a pair awards one point when safely crossed.
+Confirm that the same pair cannot award a second point. Confirm that a
+collision before the scoring plane awards no point. Confirm that no
+points are awarded after GAME_OVER. Confirm that current score resets on
+restart and best score remains.
+
+DETAILED TEST PLAN: INTERFACE AND DEVICE SIZES
+
+Test the title screen, gameplay HUD, pause overlay if present, and
+game-over screen. Confirm that all buttons are visible, reachable, and
+functional. Confirm that the score does not overlap the character or
+obstacle gaps. Confirm that long game titles or labels do not overflow.
+
+Test a narrow phone viewport, a typical phone viewport, a tablet
+viewport, and a desktop viewport. Test portrait and landscape. Resize
+during READY, PLAYING, and GAME_OVER. Confirm that the canvas remains
+crisp and the game remains centered. Confirm that controls do not become
+too small or hidden.
+
+Test touch input on a mobile-sized viewport. Confirm that touching the
+game surface does not scroll the page during active gameplay. Confirm
+that buttons still respond. Test keyboard navigation and visible focus.
+Test mute and reduced-motion settings. Test missing storage and missing
+audio where feasible.
+
+QUALITY GATES AND ACCEPTANCE CHECKLIST
+
+Do not call the game complete until the following gates have been
+checked: 1. Project starts with its normal run or preview command. 2. No
+compile or runtime errors appear during normal use. 3. A title screen
+and original game identity are visible. 4. Start works by button and
+supported input methods. 5. Character physics feel responsive and
+consistent. 6. Obstacles spawn, move, and leave the playfield correctly.
+7. Obstacle openings remain within safe bounds. 8. Collision detection
+works for both obstacle surfaces and world boundaries. 9. A successful
+obstacle pass awards exactly one point. 10. Game-over freezes the run
+and shows the correct result. 11. Restart resets all run-specific data.
+12. Best score persists when storage is available. 13. Mute works and
+audio failure does not crash the game. 14. Responsive layout works on
+phone and desktop sizes. 15. Touch and keyboard input do not trigger
+duplicate actions. 16. There are no decorative controls that appear
+functional but do nothing. 17. No copied Flappy Bird assets, branding,
+or distinctive presentation are used. 18. No unnecessary permissions,
+accounts, ads, or purchases are introduced. 19. Optional effects remain
+bounded and do not degrade playability. 20. The final response
+accurately distinguishes tested behavior from untested assumptions.
+
+IMPLEMENTATION ORDER AND WORK DISCIPLINE
+
+Follow this implementation sequence. First, inspect the project and
+summarize the framework and relevant files. Second, identify the minimal
+implementation plan and any risks. Third, implement the game state
+machine and basic playable loop. Fourth, implement player physics,
+obstacle generation, collision, and scoring. Fifth, implement the title,
+HUD, game-over, and restart flow. Sixth, add responsive layout and input
+handling. Seventh, add original visual polish and optional audio.
+Eighth, run the project and test the acceptance checklist. Ninth, repair
+defects and retest the affected flows. Tenth, provide a concise final
+report.
+
+Do not stop after describing the plan. Do not ask the user to manually
+create files if you can create them in the workspace. Do not rewrite the
+entire project without first inspecting it. Do not claim that the game
+works without launching or previewing it. If the environment has
+limitations, work around them where reasonable and report what remains.
+
+When editing, make changes in coherent steps. After a major change, run
+the available build or preview. If an error occurs, inspect the error
+message and relevant source before changing code. Avoid random edits,
+broad search-and-replace operations, or speculative changes to unrelated
+files. Keep the project in a working state throughout the process.
+
+FINAL DELIVERY REPORT
+
+At completion, provide: - The original game title and a one-sentence
+description. - A list of important files created or changed. - The exact
+control scheme. - How to launch or preview the game in the current
+workspace. - Which acceptance tests were actually performed. - Any known
+limitations or tests that could not be performed. - Any assets or
+dependencies added and why. Do not include secrets, API keys,
+credentials, or private project data in the report. Do not claim
+performance measurements unless they were measured. Do not claim
+cross-device testing unless it was actually performed.
+
+FINAL COMMAND: Inspect the existing Google AI Studio project and
+implement the complete original flying arcade game now. Preserve working
+configuration and useful existing code. Prioritize a stable playable
+game, fair mechanics, responsive controls, and a polished interface.
+Test it, fix defects, and report the actual result. Continue
+implementation until the game is genuinely playable; do not return only
+a plan or pseudocode.
+
+ITERATIVE REPAIR PROTOCOL If the first implementation is incomplete or
+the preview reveals a defect, do not restart the project from scratch.
+Diagnose the specific failure, identify the responsible file or
+function, make the smallest safe correction, and rerun the relevant
+test. Preserve working behavior. For a compile error, read the full
+error and inspect the referenced line and nearby imports. For a visual
+defect, inspect the actual preview at the affected viewport size. For an
+input defect, trace the event from the physical input through the input
+manager to the state transition or physics action. For a scoring defect,
+trace obstacle identity, scoring-plane crossing, collision ordering, and
+the scored flag. For a restart defect, inspect state reset, listener
+lifecycle, animation-loop ownership, and stale object references.
+
+If the workspace supports automated tests, add focused tests for pure
+logic such as collision checks, difficulty progression, obstacle bounds,
+and score-once behavior. Do not add a complex test framework solely for
+this small project if none exists. If no automated testing is available,
+perform careful manual tests in the preview and record exactly what was
+checked.
+
+Do not make the prompt itself the deliverable inside the game UI. The
+game should display only its own title, instructions, score, settings,
+and gameplay. Do not expose internal implementation notes or this
+specification to players.
+
+PROJECT COMPLETION PRINCIPLE A small, stable, original game is better
+than a large collection of half-working features. If time or output
+limits require prioritization, complete the core loop first: ready
+screen, flap physics, obstacles, collision, score, game over, restart.
+Then complete responsive controls and visual polish. Then add optional
+sound, settings, and extra effects. Never sacrifice correctness of the
+core loop to add decorative extras.
+
+01 — EXECUTIVE PRODUCT BRIEF AND PRODUCT PRINCIPLES
+
+Product category: single-player, one-touch, endless survival arcade
+game. Primary session length: short attempts that are easy to restart.
+Primary skill: timing vertical impulses while judging horizontal
+obstacle movement. Primary emotional promise: simple to understand,
+satisfying to master, fair when the player fails. Primary platform:
+mobile browser, with desktop browser support. Primary technical
+constraint: the game must run reliably in the existing Google AI Studio
+project environment.
+
+Product principles: A. Clarity before decoration. A player must
+immediately understand which objects are dangerous, where the safe
+passage is, and how to control the character. B. Responsiveness before
+spectacle. Input must be processed promptly. A flap should feel
+immediate, not delayed by transitions, animation, or audio. C. Fairness
+before difficulty. The player must have a physically possible path
+through every generated obstacle sequence. D. Stability before feature
+count. The game must not leak listeners, create duplicate animation
+loops, lose score state, or break on resize. E. Originality before
+imitation. Use the genre’s broad mechanic but invent a new identity,
+world, and presentation. F. Accessibility before assumptions. Support
+keyboard and touch, readable controls, reduced motion, and mute. G.
+Honest delivery. State what was actually built and tested. Never
+describe a proposed feature as completed.
+
+The first playable milestone is intentionally small: a character,
+gravity, a flap action, scrolling obstacles, safe gaps, collision,
+score, game over, and restart. All later features are subordinate to
+this loop. If implementation time, token budget, or project constraints
+become tight, finish and validate the core loop before optional
+features.
+
+02 — PLAYER JOURNEY AND EXPERIENCE FLOW
+
+Design the full player journey as a sequence of clear experiences.
+
+First visit: 1. The project loads into a visually complete title screen.
+2. The game title and character establish the original identity. 3. A
+short instruction explains the control. 4. A Start button is visually
+dominant and keyboard accessible. 5. The player can start without
+reading a long tutorial.
+
+First run: 1. The game enters a brief ready state. 2. The first player
+action starts the simulation. 3. The character reacts immediately to the
+first action. 4. The score begins at zero and remains legible. 5. The
+player can see the next obstacle early enough to make a decision. 6. A
+successful pass produces clear, brief feedback. 7. A collision ends the
+run cleanly.
+
+After a run: 1. The game-over panel appears without covering the final
+result. 2. The final score and best score are clearly distinguished. 3.
+If a new best score was achieved, identify it without an intrusive
+animation. 4. Play Again is immediately available. 5. Restart produces a
+fresh run with no stale objects or duplicated events.
+
+Returning player: 1. The game loads quickly. 2. The best score is
+available if local persistence is supported. 3. The game does not
+require an account or network connection. 4. Audio and motion
+preferences are respected if stored safely. 5. The player can start a
+new attempt with one clear action.
+
+Avoid adding login, social feeds, online leaderboards, analytics, ads,
+in-app purchases, cloud saves, or account systems. These features are
+outside the scope of this simple offline arcade experience and create
+unnecessary privacy, reliability, and implementation complexity.
+
+03 — GAME DESIGN DOCUMENT: RULES AND DEFINITIONS
+
+Define these terms consistently in code and documentation: - Playfield:
+the bounded area in which the player and obstacles are rendered. -
+Player: the controlled flying character. - Flap: one discrete upward
+impulse caused by a valid input. - Obstacle pair: one upper obstacle and
+one lower obstacle that form a single passage. - Gap: the safe vertical
+opening between the two obstacle surfaces. - Scoring plane: an imaginary
+vertical line associated with an obstacle pair that determines when it
+has been passed. - Run: one attempt from the first start action until
+game over. - Current score: points earned in the active or most recently
+completed run. - Best score: highest valid score stored locally or held
+for the session if persistence is unavailable. - Difficulty tier: a
+bounded progression state derived from score or elapsed progress. -
+Ready state: game is initialized but active simulation has not begun. -
+Paused state: simulation time is frozen and no gameplay input is
+processed except pause controls. - Game-over state: the run has ended
+and the score is final.
+
+Rules: 1. A valid flap has one effect. 2. Gravity acts during PLAYING
+only. 3. Obstacles move during PLAYING only. 4. A scored obstacle pair
+awards one point. 5. A pair cannot award more than one point. 6. A fatal
+collision ends the run once. 7. No score is awarded after the run ends.
+8. Restart resets the run, not the persistent best score. 9. Pausing
+freezes simulation time. 10. Resizing changes presentation dimensions,
+not the rules or the player’s earned score.
+
+Document any deliberate variation from these rules in the code comments
+and final report.
+
+04 — GAME CONFIGURATION AND TUNABLE PARAMETERS
+
+Centralize all important values in one configuration object or a small
+set of clearly named configuration modules. Avoid scattering numerical
+constants throughout update and rendering functions.
+
+Configuration groups should include: - Logical playfield width and
+height. - Player visual size and collision radius or bounds. - Gravity
+strength. - Flap impulse. - Maximum upward and downward velocity. -
+Player rotation limits. - Initial obstacle speed. - Maximum obstacle
+speed. - Initial obstacle gap. - Minimum obstacle gap. - Obstacle
+horizontal spacing. - Minimum and maximum obstacle center height. -
+Maximum vertical change between consecutive gaps. - Ground height. -
+Ceiling boundary. - Difficulty thresholds and increments. - Particle
+count and particle lifetime. - Animation durations. - Audio volume
+levels. - UI safe margins and responsive scale limits.
+
+Use descriptive units in variable names or documentation. For example,
+distinguish pixels per second from normalized coordinates and
+distinguish simulation time from wall-clock time. Do not mix CSS pixels,
+canvas backing-store pixels, and logical world units without an explicit
+conversion.
+
+Provide a development-only configuration option if practical, so the
+developer can tune physics and obstacle spacing quickly. Do not expose
+an unpolished debug panel to normal players. If a debug overlay exists,
+gate it behind a development flag and make sure it is disabled in the
+normal game.
+
+05 — WORLD COORDINATES, CAMERA, AND CANVAS CONTRACT
+
+Choose a logical coordinate system for the game world. A useful approach
+is to use a fixed logical playfield size and scale it to the canvas
+viewport. Define the origin and axis directions explicitly. For example,
+x increases to the right and y increases downward. Keep player physics
+and obstacle positions in this logical coordinate system.
+
+The canvas backing store must account for devicePixelRatio. The CSS
+display size and internal pixel dimensions are not the same. Set the
+backing width and height to the CSS size multiplied by a capped pixel
+ratio, then scale the drawing context so game code can draw in logical
+units. Recalculate on resize without repeatedly multiplying an
+already-scaled transform.
+
+Use a camera only if the game design needs it. In a stationary-player
+endless runner, the player may stay near a stable horizontal anchor
+while obstacles move left. Keep this relationship consistent. Do not
+move both the player and obstacles in a way that accidentally doubles
+relative speed.
+
+All drawing functions must use the same coordinate conventions.
+Collision calculations must use world coordinates, not screen
+coordinates that have been scaled differently. Convert pointer
+coordinates into logical playfield coordinates only when pointer
+position is actually needed. For simple flap input, pointer location
+should not affect the impulse.
+
+06 — PHYSICS UPDATE ORDER AND DETERMINISM
+
+Define one authoritative simulation update order and keep it consistent.
+A recommended order is: 1. Validate and clamp elapsed simulation time.
+2. Process queued gameplay actions. 3. Apply gravity to player velocity.
+4. Clamp player velocity. 5. Advance player position. 6. Advance
+obstacle positions. 7. Evaluate world-boundary collision. 8. Evaluate
+obstacle collision. 9. If still alive, evaluate obstacle scoring. 10.
+Update difficulty progression. 11. Update particles and transient
+gameplay effects. 12. Remove objects that are safely outside the active
+region.
+
+The exact order may be adjusted if needed, but collision and scoring
+must have a deliberate relationship. In particular, a fatal collision
+must not accidentally award a point on the same update. Document the
+chosen order.
+
+Use a fixed simulation step or a stable delta-time approach. If using a
+fixed step, keep an accumulator and cap catch-up iterations. If using
+variable delta time, ensure the equations are time-scaled and the
+maximum delta is bounded. Do not multiply a per-frame impulse by delta
+time if the impulse is intended to be a discrete velocity change. Do not
+multiply gravity by time twice.
+
+For debugging, consider a seeded random generator during development.
+This allows a particular obstacle sequence to be reproduced while
+investigating a fairness or collision issue. Normal gameplay may use a
+non-fixed seed. Never use randomness to bypass validation of gap bounds.
+
+07 — INPUT EVENT CONTRACT AND INPUT PRIORITY
+
+Create a single input contract. The input layer should emit semantic
+actions such as START, FLAP, PAUSE, RESUME, RESTART, and TOGGLE_MUTE.
+The game controller decides whether an action is valid in the current
+state.
+
+Examples: - READY + START -> PLAYING. - READY + FLAP -> start run and
+apply the initial flap if that is the chosen design. - PLAYING + FLAP ->
+apply one flap impulse. - PLAYING + PAUSE -> PAUSED, only if pause is
+enabled. - PAUSED + RESUME -> PLAYING with a reset frame-time
+reference. - PAUSED + RESTART -> clean new run. - GAME_OVER + RESTART ->
+clean new run. - GAME_OVER + START -> optionally restart. - Any state +
+invalid action -> no operation.
+
+Do not let the input manager decide game rules. It should translate
+browser events into semantic actions and dispatch them to the
+controller. This makes input behavior testable and prevents inconsistent
+rules between touch, mouse, and keyboard.
+
+Use event listeners with stable function references. Remove them during
+teardown. Avoid attaching listeners repeatedly during state transitions.
+Avoid registering both touchstart and pointerdown for the same physical
+event unless deduplication is explicit. Do not use global keyboard
+shortcuts while a user is typing in an input field. If the game is
+embedded in a page, avoid hijacking keys outside the game focus area.
+
+08 — OBSTACLE FAIRNESS MODEL AND REACHABILITY
+
+Do not rely only on random gap positions. Validate the sequence for
+basic reachability. A simple fairness model can limit the vertical
+distance between consecutive gap centers and keep the gap size within a
+safe range. More advanced validation may estimate whether a player with
+the configured flap impulse and gravity can reach the next gap in the
+available horizontal travel time.
+
+At minimum: - Bound the gap center between safe top and bottom limits. -
+Bound the gap size between a configured minimum and maximum. - Bound the
+change in center height from the previous pair. - Keep horizontal
+distance large enough for the current speed and reaction time. - Avoid
+long sequences that repeatedly force the player to alternate between
+extreme top and bottom positions. - Keep early game settings
+forgiving. - Increase challenge slowly and cap it.
+
+If implementing a reachability check, use a simplified simulation or
+conservative envelope rather than an expensive exhaustive search on
+every frame. Validate each newly generated pair once. If a candidate
+fails, generate another candidate with a bounded number of attempts,
+then fall back to a known-safe placement. Never allow an infinite
+generation loop.
+
+Do not claim mathematically guaranteed fairness unless the
+implementation actually evaluates the required constraints. Describe the
+fairness rules used in code and the tests performed.
+
+09 — DIFFICULTY CURVE AND PLAYER MASTERY
+
+Difficulty should increase in a controlled curve. Early obstacles teach
+the timing. Mid-run obstacles demand more precise control. Later
+obstacles can be more demanding but must remain possible with the chosen
+physics and gap constraints.
+
+Choose a small number of difficulty variables. For example, increase
+horizontal speed gradually while reducing the gap slightly, then stop
+changing both once safe minimums are reached. Avoid changing speed, gap,
+spacing, gravity, and flap strength all at once. Sudden physics changes
+are especially confusing because the player cannot adapt.
+
+Use a function that maps score or progress to a difficulty tier. Clamp
+the output. Make threshold boundaries continuous or nearly continuous so
+the player does not feel an abrupt jump when crossing a score milestone.
+Test around each threshold, not just at low and high scores.
+
+If the game has a maximum difficulty, ensure it is still playable. Do
+not use hidden rubber-banding that unexpectedly changes obstacle
+positions after the player has reacted. Do not make the game easier or
+harder in a way that feels arbitrary or deceptive.
+
+10 — SCORING TRANSACTION AND EDGE CASES
+
+Treat scoring as a small transaction. When a player crosses the scoring
+plane for an obstacle pair, first verify that the game state is PLAYING,
+the player has not collided, the pair has not already been scored, and
+the crossing condition is satisfied. Then mark the pair scored and
+increment the current score exactly once. Trigger score feedback after
+the state update.
+
+Use stable obstacle identifiers or object identity. Do not rely on array
+indices because removing an earlier obstacle changes later indices.
+Ensure the scoring plane is placed so that the character has actually
+cleared the obstacle, not merely reached its center.
+
+Test these edge cases: - The character overlaps the obstacle when the
+scoring plane would be crossed. - The character crosses the scoring
+plane during the same update as a collision. - The obstacle is removed
+shortly after being passed. - The game is paused near the scoring
+plane. - The game is restarted while an obstacle is near the player. - A
+frame delta is unusually large. - The score reaches a difficulty
+threshold on the same event as a point award.
+
+The game must produce one deterministic outcome for each case. Avoid
+race conditions between rendering, collision, and score updates.
+
+11 — VISUAL HIERARCHY AND READABILITY SPECIFICATION
+
+Prioritize the scene in this order: 1. Player character. 2. Current
+obstacle pair and its opening. 3. Next upcoming obstacle pair. 4.
+Current score. 5. Ground and playfield boundaries. 6. Background
+decoration.
+
+Use contrast and silhouette to establish this hierarchy. The player
+should be identifiable at a glance. The opening should have enough
+visual separation from the solid obstacle surfaces. The next obstacle
+should be visible before it becomes urgent. Decorative background
+elements should have lower contrast and lower detail than gameplay
+objects.
+
+Do not place text over the most active play area unless there is no
+alternative. Keep HUD placement stable. Avoid score movement that
+distracts the player. Use a backing surface or shadow for text if the
+background varies. Keep the game title visually distinct from the score
+typography.
+
+Test readability at small display sizes. If details disappear when
+scaled down, remove the details rather than making every element larger.
+Prefer a small number of clear visual cues over complex textures.
+
+12 — UI COMPONENT SPECIFICATION
+
+Define the interface as reusable, state-aware components or clearly
+separated DOM regions: - GameShell: page-level layout, responsive
+constraints, safe-area padding. - GameCanvas: playfield and rendering
+surface. - TitlePanel: game title, subtitle, instruction, start
+action. - ScoreHUD: current score and optional compact best score. -
+PausePanel: resume and restart actions, if pause exists. -
+GameOverPanel: final score, best score, new-best state, replay action. -
+SettingsPanel: sound and reduced-motion controls if included. -
+AccessibleStatus: concise status announcements where appropriate.
+
+Avoid mounting and unmounting the entire game unnecessarily during every
+state transition. UI visibility can be controlled with state while the
+simulation controller remains stable. Ensure hidden overlays do not
+intercept pointer events. Ensure visible overlays do intercept the
+intended actions.
+
+The game canvas should have an accessible label or a nearby description.
+Since a canvas does not expose all drawn content to screen readers,
+provide DOM text for the controls, score, and important state. Keep
+status announcements concise and avoid announcing every animation frame.
+
+13 — SETTINGS AND PREFERENCE BEHAVIOR
+
+Only include settings that are fully implemented. Suitable options
+are: - Sound on/off. - Reduced motion on/off. - Optional control
+hints. - Optional pause/resume.
+
+Use clear labels and reflect the current value. Settings must work from
+the title or pause screen without accidentally triggering a flap. If
+preferences are persisted, use safe storage and sensible defaults. If
+storage is unavailable, maintain the setting in memory for the session.
+
+Do not add settings that imply unsupported features. Do not show a
+difficulty selector unless it changes the actual difficulty model and
+has been tested. Do not show a language selector unless all relevant
+interface text is translated. Do not show a vibration toggle unless
+haptics are implemented and supported.
+
+14 — LOCAL PERSISTENCE AND DATA MINIMIZATION
+
+The game does not need an account or server. Keep all gameplay data
+local. The only persistent value required is the best score. Optional
+settings may be stored locally. Do not store personal information,
+identifiers, precise location, browsing history, or unnecessary
+telemetry.
+
+Use a namespaced storage key that is unlikely to collide with other
+projects. Parse stored values defensively. If the value is missing,
+malformed, negative, or non-finite, replace it with a safe default.
+Catch storage read and write errors. Never allow storage access to
+interrupt gameplay.
+
+Do not add remote analytics or send scores to a server. Do not include
+API keys or secrets. If the existing project contains environment
+variables, do not expose them in client-side code or logs.
+
+15 — AUDIO IMPLEMENTATION DETAIL
+
+If using Web Audio synthesis, create a small reusable audio service.
+Reuse one AudioContext where possible. Resume it after a permitted user
+gesture. Create short oscillator/envelope combinations with a fast
+attack and controlled decay. Keep volume modest. Avoid harsh
+high-frequency tones. Stop or disconnect nodes after playback to avoid
+unnecessary resource use.
+
+If using audio files, include them locally and verify their paths. Do
+not assume a remote audio file will load. Handle promise rejection from
+HTMLAudioElement.play(). The game must not log repeated errors if audio
+is blocked. Mute should prevent new sounds and stop or fade any optional
+looping sound if present.
+
+Map sound effects to meaningful events: - Flap: short, soft
+confirmation. - Score: distinct but subtle positive cue. - Collision:
+brief end-of-run cue. - UI: optional quiet confirmation. Avoid playing
+the score sound multiple times for the same obstacle. Do not play
+collision sound repeatedly while the game-over panel is visible.
+
+16 — TESTABILITY AND DEVELOPMENT DIAGNOSTICS
+
+Keep core logic testable without a browser where practical. Pure
+functions should be used for calculations such as clamping, difficulty
+mapping, gap bounds, collision tests, and scoring eligibility. Do not
+over-engineer a testing framework if the project has none.
+
+A development diagnostic mode may show: - Logical playfield
+dimensions. - Player hitbox. - Obstacle collision bounds. - Gap center
+and size. - Player velocity. - Current state. - Current delta time or
+simulation step. - Obstacle identifiers and scored flags.
+
+The diagnostic mode must be off by default and must not be visible to
+ordinary players. It should not alter gameplay. Do not include sensitive
+information. Remove noisy debug logging from the normal player
+experience while preserving useful error reporting during development.
+
+17 — REGRESSION TEST MATRIX
+
+After any change to physics, input, obstacle generation, or state
+transitions, rerun the relevant regression tests. Use a simple matrix: -
+Input method: touch, mouse, Space, Arrow Up, Enter, Escape/P if
+supported. - State: READY, PLAYING, PAUSED if supported, GAME_OVER. -
+Viewport: narrow portrait, wide portrait, landscape, desktop. -
+Persistence: available, unavailable, malformed stored value. - Audio:
+enabled, muted, unsupported or blocked. - Timing: normal frame rate, low
+frame rate, tab hidden and restored. - Gameplay: safe pass, top
+collision, bottom collision, ceiling collision, floor collision, rapid
+input, restart near obstacle.
+
+Record pass/fail honestly. If a test cannot be performed, write “not
+verified” and explain why. Do not infer that mobile touch works just
+because a mouse click works. Do not infer that local persistence works
+just because the score appears during the current run.
+
+18 — VISUAL QA AND RESPONSIVE REVIEW
+
+Inspect the actual rendered game, not only the source code. Review: -
+Title screen spacing and hierarchy. - Character visibility. - Obstacle
+contrast and gap clarity. - Score position and legibility. - Ground
+boundary visibility. - Game-over panel readability. - Button size and
+touch reachability. - Text wrapping at narrow widths. - Safe-area
+spacing. - Canvas sharpness on high-density displays. - Orientation
+changes. - Focus indicators. - Reduced-motion behavior.
+
+Fix actual visual problems rather than adding arbitrary CSS overrides.
+Avoid accumulating contradictory media queries. Prefer a small number of
+responsive breakpoints or fluid constraints. Make sure the canvas does
+not stretch disproportionately. Ensure that overlays do not cause the
+canvas to resize unexpectedly unless that is intentional.
+
+19 — SECURITY, PRIVACY, AND PROJECT HYGIENE
+
+This is a client-side arcade game. Do not introduce authentication, user
+profiles, remote score submission, external tracking, advertising SDKs,
+or unrelated permissions. Do not collect or transmit personal
+information. Do not place secrets in source code. Do not add external
+scripts from unknown sources.
+
+Use dependencies from the existing project or well-known package sources
+if a dependency is truly required. Do not run destructive commands. Do
+not delete user files or unrelated project components. Do not overwrite
+configuration without understanding its purpose. Keep changes limited to
+the game and necessary integration points.
+
+Do not include hidden network requests. Do not load remote images or
+audio without a clear need. If external resources are unavoidable,
+document the dependency and provide a fallback. Prefer offline-capable
+operation.
+
+20 — DELIVERY QUALITY AND HANDOFF STANDARD
+
+The handoff should make it easy for the user to play and continue
+development. Include: - Game name and short concept. - Main files and
+their roles. - Run/preview instructions specific to the existing
+workspace. - Controls on mobile and desktop. - Implemented features. -
+Tests actually completed. - Known limitations. - Any project setup step
+still required.
+
+Do not dump the entire source code into the final chat if the workspace
+already contains it. Summarize the meaningful changes and point to the
+files by their actual paths. Do not invent paths. Do not claim a test
+passed if it was not run. If the preview cannot start, give the exact
+error and the file or configuration area that needs attention.
+
+If output limits interrupt implementation, continue in a controlled
+sequence. Keep track of completed and remaining tasks in the project or
+response. Do not create duplicate versions of the same game files. Do
+not repeatedly rewrite working code. Preserve a working checkpoint
+before making large changes when version control is available.
+
+APPENDIX A — CONCRETE GAMEPLAY SCENARIOS
+
+Scenario A1 — Fresh launch Given the page is loaded for the first time,
+when initialization completes, the game shows the title screen, score is
+not advancing, obstacles are not moving, and no audio plays
+automatically. The Start action is visible and operable.
+
+Scenario A2 — First start by touch Given the title screen is visible on
+a touch device, when the player taps Start, the game enters the active
+run exactly once. The first flap behavior matches the documented design.
+The browser page does not unexpectedly scroll.
+
+Scenario A3 — First start by keyboard Given the title screen is visible
+and the game has keyboard focus, when the player presses Enter or the
+documented start key, the game starts. The key event is not also
+interpreted as an unrelated browser action.
+
+Scenario A4 — Flap during play Given the game is active, when one valid
+pointer or keyboard action is received, the player receives one upward
+impulse. The impulse is not duplicated by a synthetic click event.
+Gravity continues to act between inputs.
+
+Scenario A5 — Successful obstacle pass Given the player is alive and
+passes completely through an obstacle opening, the obstacle pair awards
+one point. The score display updates. The same pair cannot award another
+point.
+
+Scenario A6 — Collision before scoring Given the player collides with an
+obstacle before passing its scoring plane, the run ends and the pair
+awards no point. No further scoring occurs after the state becomes
+GAME_OVER.
+
+Scenario A7 — Pause near an obstacle Given pause is supported and the
+player pauses near an obstacle, both player and obstacle positions
+remain fixed. On resume, the simulation continues from the same state
+without a large delta-time jump.
+
+Scenario A8 — Restart after game over Given the results panel is
+visible, when Play Again is activated, the current score returns to
+zero, player position and velocity reset, obstacles are recreated,
+temporary effects are cleared, and the best score remains intact.
+
+Scenario A9 — Storage denied Given browser storage throws an exception,
+the game still starts and plays. The best score may be session-only. No
+unhandled exception interrupts the run.
+
+Scenario A10 — Audio blocked Given audio playback is blocked or
+unavailable, the game remains playable. The mute state is coherent and
+no repeated error spam occurs.
+
+Scenario A11 — Viewport resize Given the game is active, when the
+viewport changes, the canvas backing size and rendering scale are
+recalculated. The player and obstacles remain in a valid game state. The
+score is unchanged.
+
+Scenario A12 — Hidden tab Given the game is active, when the browser tab
+becomes hidden, the simulation pauses or suspends safely. When the tab
+returns, the time reference is reset and the player does not teleport.
+
+Scenario A13 — Rapid restart Given the user restarts repeatedly, there
+remains exactly one animation loop and one set of global listeners.
+Performance does not degrade due to accumulated objects or event
+handlers.
+
+Scenario A14 — Long frame Given a long frame delay occurs, the update
+clamps or catches up safely. The player does not pass through a wall due
+to tunneling. Collision remains reliable.
+
+Scenario A15 — Extreme generated candidate Given the random generator
+proposes a gap outside safe limits or too far from the prior gap, the
+candidate is rejected and replaced. The generation process cannot loop
+forever.
+
+APPENDIX B — IMPLEMENTATION REVIEW QUESTIONS
+
+Before final delivery, answer these questions from the actual code: 1.
+Which function owns the game state? 2. Which function applies gravity?
+3. How is the flap impulse applied? 4. What is the logical coordinate
+system? 5. How is canvas device-pixel ratio handled? 6. How are obstacle
+pairs represented? 7. How is the safe gap center chosen? 8. What
+prevents impossible consecutive gaps? 9. Which collision algorithm is
+used? 10. In what order are collision and scoring evaluated? 11. What
+prevents duplicate scoring? 12. What stops gameplay after collision? 13.
+What resets on restart? 14. What remains persistent across runs? 15. How
+does the code handle localStorage failure? 16. How does the code handle
+audio failure? 17. How are event listeners removed? 18. How is the
+animation loop prevented from duplicating? 19. How does the game respond
+to a hidden browser tab? 20. Which viewport sizes were actually checked?
+21. Which input methods were actually tested? 22. Which features remain
+unverified?
+
+If any answer is unclear, improve the code structure or documentation
+before delivery.
+
+APPENDIX C — CHANGE CONTROL
+
+Make focused changes. Before changing an existing file, understand its
+purpose and dependencies. Preserve public interfaces and project
+configuration unless change is necessary. Do not replace a working
+framework with a different framework for convenience. Do not rename
+files without updating imports and references. Do not add packages when
+native browser APIs are sufficient.
+
+After changing the game loop, test start, play, collision, game over,
+and restart. After changing input, test touch, mouse, and keyboard.
+After changing layout, inspect phone and desktop dimensions. After
+changing persistence, test valid, missing, and malformed data. After
+changing audio, test enabled, muted, and blocked playback. After
+changing obstacle generation, inspect multiple consecutive gaps and test
+high difficulty.
+
+If a bug appears, reproduce it before editing. Identify the responsible
+layer. Make the smallest correction that addresses the root cause. Rerun
+the test that exposed the bug and the related regression tests. Avoid
+“fixes” that merely hide the symptom.
+
+APPENDIX D — FINAL PROFESSIONAL STANDARD
+
+The result should feel like a small finished arcade product rather than
+a classroom prototype. It does not need a complex engine, 3D rendering,
+online services, or a huge feature list. It does need a complete loop, a
+consistent visual identity, stable controls, correct scoring, fair
+obstacles, reliable restart behavior, responsive layout, and honest QA.
+
+The project is complete only when a user can open the preview,
+understand how to play, complete a run, see the score, and start another
+run without needing the developer to explain or repair the basic
+experience.

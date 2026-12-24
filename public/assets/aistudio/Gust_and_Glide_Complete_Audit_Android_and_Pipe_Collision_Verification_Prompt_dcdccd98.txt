@@ -1,0 +1,478 @@
+GUST & GLIDE — COMPLETE FILE-BY-FILE AUDIT, BUG FIXING, SECURITY /
+MALWARE REVIEW, FEATURE VERIFICATION, PIPE COLLISION REPAIR, AND ANDROID RELEASE READINESS
+
+ROLE Act as a senior software engineer, Android engineer, game
+developer, application security reviewer, QA lead, performance engineer,
+and UI/UX specialist. Work directly in my existing Gust & Glide project.
+
+MISSION Perform a thorough, evidence-based audit of the entire project,
+fix confirmed problems, verify every existing feature, improve speed and
+UI clarity, and confirm that the source project and any Android
+deliverables are safe, valid, and Android-friendly.
+
+This is an existing game. Do not rebuild it from scratch. Preserve the
+kite-based game, its identity, existing modes, cyclone/difficulty
+mechanics, glowing-kite option, customization, scoring, progression,
+multiplayer, Firebase authentication, Gmail OTP/email verification,
+settings, and every other working feature.
+
+============================================================ 1. FIRST:
+INVENTORY AND CHECK EVERY FILE
+============================================================
+
+Create a complete inventory of the repository and inspect every relevant
+file, not just the obvious entry points.
+
+Include, as applicable: - All source files, components, hooks,
+utilities, game logic, styles, and assets. - All backend/server files,
+API routes, WebSocket and multiplayer code. - All tests, test fixtures,
+mocks, and test configuration. - package manifests, lockfiles, build
+scripts, compiler and bundler configuration. - Firebase configuration,
+Firestore rules, indexes, and deployment configuration. - Environment
+examples and configuration templates (never print secret values). - PWA
+manifests, service workers, Android manifests, Gradle files,
+Capacitor/Cordova/native wrapper files, icons, splash screens, and
+permissions. - Generated Android artifacts such as APK, AAB, DEX, native
+libraries, archives, and release bundles if present. - Documentation,
+deployment scripts, CI workflows, and infrastructure configuration.
+
+For each file: 1. Record its path, type, purpose, and whether it is
+source, generated, third-party, or unknown. 2. Inspect its contents or
+metadata using an appropriate safe tool. 3. Check for syntax errors,
+broken imports, incorrect paths, stale configuration, unsafe patterns,
+duplicate/conflicting definitions, unexpected content, and unused or
+orphaned files. 4. Trace important files to the features and systems
+that use them. 5. Identify files that cannot be inspected and explain
+exactly why. 6. Do not skip a file silently. If the project is too large
+for one pass, process it in clearly numbered batches and maintain a
+complete pending-file list until every file has a recorded status.
+
+Do not blindly edit generated files, minified bundles, vendor
+dependencies, or binary files. Determine the correct source of truth and
+fix the source/configuration that generates them.
+
+============================================================ 2.
+SECURITY, VIRUS, MALWARE, AND SUPPLY-CHAIN REVIEW
+============================================================
+
+Perform a defensive security and malware review of all files and
+dependencies.
+
+Check for: - Known malicious or compromised packages and suspicious
+dependency changes. - Unexpected install, preinstall, postinstall,
+build, or deployment scripts. - Obfuscated or unexplained code,
+suspicious encoded payloads, hidden execution, and unexpected
+persistence mechanisms. - Unauthorized network destinations, data
+exfiltration, tracking, or collection of sensitive information. -
+Unexpected permissions, background services, receivers, providers,
+accessibility-service use, or device access in Android files. - Exposed
+passwords, private keys, signing keys, API tokens, SMTP credentials,
+Firebase service-account credentials, and other secrets. - Unsafe
+dynamic code execution, unsafe HTML rendering, injection risks, insecure
+deserialization, path traversal, and command execution. - Weak
+authentication, authorization, access-control, rate-limit, and session
+handling. - Insecure local storage and accidental exposure of user
+data. - Vulnerable or unmaintained dependencies, using trustworthy audit
+tools appropriate to the actual package manager. - Android package
+metadata, manifest permissions, exported components, deep links,
+cleartext traffic configuration, network security settings, and
+signing/build configuration. - Suspicious or unexpected content in
+APK/AAB files, including permissions, embedded libraries, assets, and
+package components, where tools are available.
+
+Use reputable static analysis, dependency auditing, secret scanning,
+malware scanning, and Android package inspection tools where available.
+Do not download or execute suspicious files just to inspect them. Treat
+unknown files as untrusted and use safe static inspection first.
+
+IMPORTANT HONESTY RULE: No scan can prove that software is completely
+virus-free or malware-free. Do not claim “100% virus-free,” “no
+viruses,” or “fully secure” based only on a scan or code review. Report
+precisely which tools and checks were run, what they detected, what was
+not checked, and any uncertainty. Distinguish confirmed malicious
+behaviour from suspicious patterns and false positives. Do not delete
+legitimate files or dependencies based only on a scanner warning;
+investigate first.
+
+If a genuine malicious file or compromised dependency is confirmed,
+explain the evidence, isolate or remove it safely, replace it only with
+a trusted source when appropriate, and verify that the application still
+builds and works. Never expose secret values in the report.
+
+============================================================ 3. FIND AND
+FIX ALL REAL ERRORS AND BUGS
+============================================================
+
+Inspect and test the complete application for: - Compile-time and
+TypeScript errors. - Lint errors and meaningful warnings. - Broken
+imports, missing modules, unresolved paths, and circular dependencies. -
+Runtime exceptions, blank screens, crashes, freezes, and unhandled
+promise rejections. - Incorrect state updates, race conditions, stale
+state, and duplicate event handlers. - Memory leaks, unclosed sockets,
+listeners, timers, and animation loops. - Incorrect calculations,
+scoring, collision detection, physics, and progression. - Broken
+navigation, dead buttons, inaccessible screens, and incomplete flows. -
+Data loss, corrupt saves, duplicate writes, and incorrect cloud/local
+merges. - Network failures, API errors, multiplayer synchronization
+problems, and reconnect bugs. - Incorrect environment-variable names or
+configuration that does not match the code. - Incorrect error messages,
+loading states, validation, and recovery behaviour.
+
+Prioritize fixes by severity: critical, high, medium, and low. Fix
+confirmed issues, then run regression tests. Do not hide errors, disable
+tests, weaken validation, or suppress warnings merely to make the
+project appear clean.
+
+============================================================ 4.
+CONFIGURE, TEST, AND VERIFY EVERY FEATURE
+============================================================
+
+Build a complete feature inventory from the actual codebase, UI,
+documentation, and this specification. Check every existing feature and
+every user-visible control individually.
+
+For every feature, verify: - It is correctly configured. - It is
+reachable through the intended UI. - Its buttons, menus, inputs, and
+controls work. - Its frontend, game logic, backend, database, and
+external services are connected correctly where applicable. - Its
+success, loading, error, cancellation, and edge-case paths work. - It
+behaves correctly after refresh, app restart, logout/login, and network
+interruption where relevant. - It works on Android-sized screens and
+touch input. - It does not break or conflict with another feature.
+
+Explicitly inspect and verify all existing: - Day, night, dust, and
+cyclone modes. - Difficulty progression and game rules. - Kite movement,
+physics, collision, obstacles, and controls. - Glowing kite options and
+kite customization. - Scoring, coins, rewards, achievements, levels, and
+saved progress, if present. - Main menu, game HUD, pause, resume,
+restart, and game-over flows. - Login, registration, logout, email
+verification, OTP resend/expiry, and password reset. - Firebase profile
+and cloud-save behaviour. - Multiplayer rooms, joining/leaving, player
+synchronization, reconnects, and score validation. - Leaderboards,
+profiles, settings, audio, tutorials, notifications, and every other
+feature actually present.
+
+Do not assume a feature exists just because this prompt mentions it. If
+it is absent, report NOT IMPLEMENTED rather than inventing it. Do not
+invent new behaviour where requirements are unclear.
+
+For every feature, assign exactly one status: - VERIFIED WORKING - FIXED
+AND VERIFIED - PARTIALLY VERIFIED - BLOCKED — NEEDS DEVICE / CREDENTIAL
+/ SERVICE / USER ACTION - NOT IMPLEMENTED - NOT APPLICABLE
+
+A feature is not verified merely because its code exists. Require an
+executed test or a clearly documented manual verification. Include
+evidence such as test name, test result, screen/flow checked, or reason
+it could not be verified.
+
+
+============================================================
+4A. PRIORITY GAMEPLAY BUG — PIPE / OBSTACLE COLLISION FIX AND PROOF
+============================================================
+
+This is a known gameplay defect and must be treated as a priority fix,
+not merely a checklist item: the player character currently overlaps or
+passes through solid pipe/obstacle geometry instead of colliding, falling,
+and ending the run. In Gust & Glide, use the actual player character and
+obstacle names in the codebase (for example, kite/gates); do not rename
+the game or replace its art with Flappy Bird assets. The intended rule is:
+contact with any solid obstacle ends the current run; travelling through
+the valid opening remains safe.
+
+A. TRACE THE REAL CAUSE BEFORE EDITING
+- Trace the complete gameplay update path: player position and bounds,
+  obstacle position and bounds, physics/update loop, render transforms,
+  collision function, game-state transitions, score triggers, and restart.
+- Determine why visual overlap is not detected. Check coordinate-space
+  mismatches, canvas scaling, device-pixel ratio, CSS scaling, stale state,
+  update/render timing, collision checks skipped during fast movement,
+  incorrect bounds, and collision handlers that do not end the run.
+- Compare rendered geometry with collision geometry. Make hitboxes match
+  the actual solid gameplay shapes, not decorative shadows, glow, trails,
+  transparent padding, or visual effects. Document the confirmed root cause.
+
+B. IMPLEMENT RELIABLE COLLISION DETECTION
+- Use the simplest reliable collision method appropriate to the existing
+  engine and shapes (AABB, circle/rectangle, polygon, or the project's
+  existing collision system). Keep all calculations in one consistent
+  coordinate space and account for scaling/transforms.
+- Prevent tunnelling when the player or obstacles move quickly or the frame
+  rate drops. Use swept/continuous collision detection or carefully bounded
+  substeps where appropriate; do not rely only on a single end-of-frame
+  overlap check if an object can cross an obstacle between frames.
+- Check every solid section of each obstacle, including upper/lower pipe
+  or gate bodies and end caps where present. Keep the opening/gap genuinely
+  passable, with no invisible collision wall across the valid passage.
+- Trigger the existing falling / hit / game-over sequence exactly once.
+  Freeze or stop normal gameplay movement as intended, prevent additional
+  score/reward increments after death, preserve the final score, and show
+  the existing game-over UI. Avoid duplicate callbacks and repeated
+  collision sounds or state transitions.
+- Reset collision/death flags, player state, obstacle state, timers, and
+  event handlers correctly on restart, new run, pause/resume, and mode
+  changes. Avoid stale closures or duplicate listeners.
+- Keep collision checks efficient; do not add a heavy physics dependency
+  unless the existing architecture truly requires it.
+
+C. REQUIRED COLLISION TEST MATRIX
+Create or extend automated tests using the project's existing test setup.
+Where practical, use deterministic positions and a controllable clock.
+Test and record each case separately:
+1. Player safely passes through the centre of a valid obstacle gap.
+2. Player touches the upper solid obstacle: collision and game over occur.
+3. Player touches the lower solid obstacle: collision and game over occur.
+4. Player touches obstacle sides/edges/caps and near-boundary positions.
+5. Player narrowly misses an obstacle: no false collision.
+6. Player crosses an obstacle at high speed: collision is still detected.
+7. Low frame rate / long frame delta: no tunnelling through obstacles.
+8. Collision is triggered only once, even across multiple frames.
+9. Score stops changing after collision and final score is retained.
+10. Restart after collision starts a clean playable run.
+11. Pause/resume and app background/foreground do not break collision.
+12. Collision works after viewport resize, orientation change (if
+    supported), canvas resize, and Android device-pixel-ratio changes.
+13. Repeat relevant cases in every existing gameplay mode and difficulty
+    setting, including day, night, dust, and cyclone modes if implemented.
+14. Verify different player skins, glowing effects, animations, and
+    customization do not shift hitboxes or disable collision.
+15. Verify touch controls and normal movement still work after the fix.
+
+D. END-TO-END GAMEPLAY VERIFICATION
+- Run complete playable sessions that include a safe gap passage, scoring,
+  obstacle contact, game-over display, restart, and another successful run.
+- Verify collision and scoring remain consistent as obstacle speed and
+  difficulty progress.
+- Confirm that obstacles are generated with valid openings and that
+  collision bounds track moving obstacles correctly.
+- Check gameplay on Android-sized viewports and, if available, an actual
+  Android device or emulator. Do not claim physical-device verification
+  unless it was performed.
+- Add a regression test that would fail with the original pass-through
+  bug and pass only when solid obstacle contact reliably ends the run.
+
+E. ACCEPTANCE GATE — DO NOT MARK COMPLETE WITHOUT EVIDENCE
+The collision defect is FIXED AND VERIFIED only when tests demonstrate
+that (a) valid gaps remain passable, (b) contact with every solid obstacle
+ends the run, (c) high-speed and low-frame-rate movement cannot tunnel
+through obstacles, (d) game-over and score handling happen once, and
+(e) restart and every existing mode still work. If any case cannot be
+executed, mark it PARTIALLY VERIFIED or BLOCKED and explain why. Include
+test names, commands, results, and relevant changed files in the final
+report. Never claim success based only on code inspection or a visual
+assumption.
+
+============================================================
+4B. FULL FEATURE REGRESSION AFTER EVERY FIX
+============================================================
+
+The pipe/obstacle collision repair is part of the complete project audit.
+After implementing it, rerun the relevant gameplay tests and then perform
+a regression pass across the entire feature inventory—not just the
+collision code. Verify that the fix has not changed unrelated gameplay,
+controls, physics, obstacle spacing, difficulty, score/rewards, saved
+progress, multiplayer, authentication, email verification, settings,
+Android navigation, or performance.
+
+For every feature and every visible control, record: setup/configuration
+checked, test or manual steps performed, expected result, actual result,
+status, and evidence. Test important feature interactions as well as
+features in isolation (for example, each mode plus collision, pause plus
+resume plus collision, restart plus score reset, and multiplayer reconnect
+plus match-state consistency where applicable). Run the full available
+test suite and production build after the final code change. If the final
+change causes a regression, fix it and rerun the affected tests.
+
+Do not mark a feature verified merely because it loads or its code exists.
+Use the exact status labels defined in Section 4 and clearly separate
+automated tests, manual checks, and checks blocked by unavailable devices,
+credentials, backend services, or external tools.
+
+============================================================ 5. ANDROID
+SOURCE AND PACKAGE AUDIT
+============================================================
+
+Check whether this project is a web game, PWA, hybrid app, or native
+Android app. Determine the actual Android delivery method and inspect
+every related file.
+
+If Android files or APK/AAB artifacts exist, inspect them specifically
+for: - Correct application ID/package name and app label. - Correct
+version name and version code. - Valid manifest and component
+declarations. - Requested permissions and whether each is necessary. -
+Exported activities, services, receivers, and providers. - Deep links
+and intent filters. - Network security and HTTPS configuration. -
+Cleartext traffic settings. - Debug-only settings accidentally included
+in release builds. - Signing configuration and release/debug
+separation. - Embedded secrets or private signing material. - Unexpected
+libraries, assets, native code, or package components. - Excessive
+package size and unnecessary files. - Compatibility with the declared
+minimum and target Android SDK. - Correct icons, adaptive/maskable
+icons, splash screen, orientation, and themes. - Back navigation, app
+lifecycle, background/foreground transitions, and permission prompts. -
+Installability, startup, update behaviour, and crash-free launch where
+test tools permit.
+
+If no Android package exists, inspect the current architecture and
+determine the safest appropriate Android route (responsive web/PWA or a
+compatible Android wrapper/native project). Do not claim that an APK/AAB
+was inspected if none exists.
+
+Do not alter signing keys, package identity, versioning, or release
+channels in a way that could prevent updates to an existing installed
+app without explaining the consequences and getting approval.
+
+============================================================ 6. ANDROID
+PHONE COMPATIBILITY AND USABILITY
+============================================================
+
+Make the game work well on Android phones: - Responsive layouts for
+small, medium, and large screens. - Portrait and landscape behaviour
+where supported. - Correct handling of notches, cut-outs,
+status/navigation bars, and safe areas. - No clipped, overlapping, tiny,
+or off-screen controls. - Comfortable touch targets (aim for about 48dp
+or larger for important actions). - Reliable tap, hold, drag, and swipe
+behaviour where relevant. - No dependence on hover, mouse, right-click,
+or keyboard. - Prevent accidental page scrolling, zooming,
+pull-to-refresh, or duplicate touch/click actions during gameplay. -
+Readable typography, adequate contrast, accessible labels, and
+screen-reader support where possible. - Correct Android Back behaviour
+and safe pause/resume. - Handle app backgrounding, calls/notifications,
+screen lock, rotation, and interrupted sessions. - Avoid unnecessary
+Android permissions. - Handle weak networks, offline states, reconnects,
+and service failures honestly. - Respect reduced-motion and
+accessibility settings where practical.
+
+============================================================ 7. SPEED,
+PERFORMANCE, BATTERY, AND UI CLEANUP
+============================================================
+
+Make the UI faster, cleaner, consistent, and easier to use without
+removing useful functionality.
+
+Optimize: - Startup and screen transition times. - React rendering and
+unnecessary re-renders. - Game loops, canvas/rendering, physics
+calculations, and animation work. - Image, sprite, font, and audio
+loading. - Bundle size and code splitting. - Memory use and cleanup. -
+Network requests, Firebase reads/writes, and WebSocket traffic. -
+Caching and lazy loading where safe. - Touch input latency and
+responsiveness.
+
+Aim for smooth frame rates on capable Android devices and graceful
+performance on lower-end devices. Avoid unnecessary CPU/GPU work,
+overheating, and battery drain. Provide sensible loading indicators,
+feedback, error messages, and empty states. Remove visual clutter and
+inconsistent styling, but preserve the established Gust & Glide identity
+and keep essential controls visible.
+
+============================================================ 8.
+FIREBASE, GMAIL OTP, MULTIPLAYER, AND DATA SAFETY
+============================================================
+
+Preserve existing working integrations. Verify Firebase authentication,
+Firestore rules, user data isolation, Gmail SMTP/Nodemailer, OTP
+generation/expiry/resend/attempt limits, and server-side secret
+handling.
+
+Check that: - Secrets remain server-side and are not included in
+frontend bundles or Android packages. - Passwords are handled only by
+the intended authentication provider and are never stored in
+plaintext. - OTPs are not exposed in logs or client code. - Verification
+and authorization are enforced server-side where required. - Firestore
+rules prevent unauthorized access. - Multiplayer messages and scores are
+validated by the server where appropriate. - User accounts, scores,
+settings, and progress are preserved. - Existing data is not reset,
+deleted, or overwritten by migrations or tests.
+
+Do not weaken security rules or replace a working integration to work
+around an unrelated bug.
+
+============================================================ 9. TESTING
+AND REGRESSION VERIFICATION
+============================================================
+
+Run all appropriate checks supported by the repository: -
+Install/dependency integrity check using the existing package manager. -
+TypeScript/type checking. - Linting and formatting checks. - Unit and
+integration tests. - Firebase rules tests. - Authentication and email
+verification tests. - Multiplayer tests. - Game physics, collision,
+scoring, and progression tests. - Build and production build. -
+Dependency vulnerability audit. - Secret scanning and static security
+analysis. - Android manifest/package inspection. - Android emulator or
+physical-device tests if available. - Responsive viewport and touch
+interaction tests. - Performance profiling and long-session checks where
+possible.
+
+Run the existing test suite before and after significant changes when
+feasible. Add focused tests for fixed bugs. Do not delete or disable
+failing tests to obtain a passing result. If a test cannot run because a
+tool, device, credential, service, or environment is unavailable, mark
+it BLOCKED and explain the exact reason.
+
+Do not state “all tests passed” unless all relevant tests actually ran
+and passed.
+
+============================================================ 10. SAFE
+IMPLEMENTATION RULES
+============================================================
+
+-   Inspect first, then plan, then edit.
+-   Make small, reviewable changes.
+-   Preserve all working features and player data.
+-   Back up or use version control before risky changes if available.
+-   Do not run unknown scripts or execute suspicious files.
+-   Do not make destructive database changes.
+-   Do not rotate or overwrite credentials without approval.
+-   Do not add analytics, trackers, ads, or new data collection without
+    approval.
+-   Do not add permissions or background services without a real need.
+-   Do not change unrelated files.
+-   Do not fabricate test results, audit findings, or security claims.
+-   If a critical change is risky, explain it and ask before proceeding.
+-   If the environment limits access, complete the safe work possible
+    and list the exact remaining steps.
+
+============================================================ 11. FINAL
+REPORT — REQUIRED
+============================================================
+
+Provide a clear final report containing:
+
+A. FILE-BY-FILE AUDIT - Total files discovered. - Total files
+inspected. - Files not inspected and why. - Files changed, added,
+removed, or generated. - Any suspicious or unexpected files and
+investigation results.
+
+B. SECURITY / MALWARE REVIEW - Tools and commands actually run. -
+Dependency and secret-scan results. - Confirmed vulnerabilities or
+suspicious findings. - False positives investigated. - Android package
+inspection results, if a package exists. - Explicit limitations: never
+claim guaranteed virus-free status.
+
+C. BUGS AND FIXES - Each confirmed bug, severity, affected file, fix,
+and verification evidence. - Remaining known issues.
+
+D. FEATURE-BY-FEATURE CHECKLIST - Every feature and control with one of
+the exact statuses defined above. - Evidence or reason for each status.
+
+E. ANDROID READINESS - Delivery method and Android compatibility
+findings. - Manifest, permissions, package, signing, and SDK checks
+where applicable. - Device/emulator tests actually performed. -
+Remaining physical-device or release-signing steps.
+
+F. PERFORMANCE AND UI - Changes made and measurements where available. -
+Startup, rendering, responsiveness, and memory observations. - UI
+improvements and any trade-offs.
+
+G. TESTS AND RELEASE - Exact tests/commands run and their results. -
+Build status. - Any tests blocked by unavailable tools or services. -
+Safe next steps to prepare a release.
+
+FINAL COMPLETION REQUIREMENT Do not stop after producing an audit
+report. Implement all safe, relevant fixes and improvements in the
+existing project, configure features correctly where needed, test them,
+fix regressions, and produce the complete evidence-based report. Every
+file must have an inspection status, every existing feature must have a
+verification status, and every Android deliverable that exists must be
+checked. Be precise about what was and was not verified. The goal is a
+stable, clean, fast, secure, Android-friendly Gust & Glide release
+without sacrificing existing functionality or player data.

@@ -1,0 +1,202 @@
+# GUST & GLIDE — ULTIMATE PROJECT-WIDE AUDIT, BUG FIXING, SECURITY HARDENING, PERFORMANCE OPTIMIZATION & PREMIUM ENHANCEMENT
+
+Act as a senior full-stack engineer, game developer, cybersecurity engineer, UI/UX designer, performance specialist, QA engineer, and software architect.
+
+Perform a complete professional-grade inspection, repair, optimization, and final enhancement of my existing GUST & GLIDE game. This is an existing developed project: do not rebuild it from scratch. Preserve its identity, architecture, all working features, user accounts, and player progress.
+
+==================================================
+PHASE 1 — COMPLETE PROJECT AUDIT
+==================================================
+
+Inspect the entire repository: frontend, backend, React components, game engine, physics, controls, authentication, Firebase configuration and rules, Gmail SMTP/Nodemailer, multiplayer/WebSockets, database operations, assets, audio, animations, dependencies, build configuration, mobile responsiveness, error handling, and logging.
+
+Identify bugs, crashes, incomplete features, memory leaks, performance bottlenecks, duplicate or unused code, race conditions, state-management problems, security vulnerabilities, accessibility problems, UI inconsistencies, and network/synchronization failures. Prioritize findings. Do not assume a feature is broken without testing it.
+
+==================================================
+PHASE 2 — SECURITY & MALWARE AUDIT
+==================================================
+
+Perform a defensive security audit:
+1. Scan for malicious code, suspicious scripts, unexpected network requests, and unauthorized data collection.
+2. Identify suspicious dependencies and package scripts; audit dependencies for known vulnerabilities.
+3. Inspect authentication, authorization, Firebase rules, and database access.
+4. Check for XSS, injection, CSRF where applicable, insecure deserialization, exposed secrets, and unsafe input handling.
+5. Inspect WebSocket authentication and multiplayer authorization.
+6. Protect APIs against abuse and excessive requests.
+7. Ensure passwords are never stored in plaintext or Firestore.
+8. Keep API keys, SMTP credentials, and private tokens server-side.
+9. Check OTP rate limiting and abuse prevention.
+10. Never log sensitive information.
+
+Do not delete legitimate functionality merely because it looks unfamiliar. Fix confirmed vulnerabilities and explain anything requiring manual intervention.
+
+==================================================
+PHASE 3 — AUTHENTICATION & EMAIL RELIABILITY
+==================================================
+
+Preserve the existing working Firebase authentication and Gmail SMTP verification. Verify registration, login, logout, email verification, six-digit OTP delivery, expiry, resend, attempt limits, password reset, session persistence, and all loading/error states.
+
+Ensure Gmail SMTP works through the existing server-side Nodemailer implementation; credentials never enter frontend bundles; OTPs are securely generated, stored, and verified; plaintext OTPs are not logged; resending invalidates old codes appropriately; duplicate requests are prevented; and Firebase/email verification states remain synchronized. Do not replace working authentication.
+
+==================================================
+PHASE 4 — GAMEPLAY IMPROVEMENTS
+==================================================
+
+Preserve the original kite-based gameplay and all existing features:
+- Day mode.
+- Night mode.
+- Dust mode.
+- Cyclone mechanics and increasing difficulty.
+- Glowing kite options in night mode.
+- Kite customization.
+- Existing menus, progression, scoring, and rewards.
+
+Improve kite responsiveness, physics consistency, collision detection, obstacle generation, difficulty progression, animation smoothness, game-over transitions, restart functionality, score calculations, input responsiveness, and frame-rate stability. Keep gameplay fair and consistent.
+
+==================================================
+PHASE 5 — MULTIPLAYER ENHANCEMENT
+==================================================
+
+Inspect room creation/joining, player synchronization, connection stability, reconnection, disconnect handling, room ownership, player limits, match-state synchronization, server-side score validation, race conditions, latency, invalid messages, and security.
+
+Prevent impersonation, client-side manipulation of authoritative results, invalid messages, duplicate players after reconnect, inconsistent room state, and poor disconnect handling. Preserve existing multiplayer functionality.
+
+==================================================
+PHASE 6 — UI/UX POLISH
+==================================================
+
+Polish the main menu, login/registration, verification screens, settings, game HUD, pause menu, game-over screen, leaderboards, multiplayer lobby, kite customization, profiles, loading screens, notifications, dialogs, and popups.
+
+Use clean modern layouts, consistent spacing, readable typography, suitable contrast, smooth transitions, subtle shadows, consistent icons, clear hierarchy, aligned components, attractive buttons, responsive layouts, and minimal clutter. Avoid excessive gradients, unnecessary animations, oversized elements, and distracting effects.
+
+==================================================
+PHASE 7 — PERFORMANCE OPTIMIZATION
+==================================================
+
+Optimize React rendering, re-renders, state updates, game loops, canvas rendering, animation calculations, asset/audio loading, network requests, Firebase reads/writes, WebSocket messages, bundle size, and memory use.
+
+Use lazy loading, code splitting, caching, debouncing, throttling, efficient event listeners, cleanup, request cancellation, memoization, and efficient rendering where appropriate. Keep gameplay smooth on mid-range and lower-end Android devices. Prefer measurable improvements over needless complexity.
+
+==================================================
+PHASE 8 — MOBILE & RESPONSIVE EXPERIENCE
+==================================================
+
+Prioritize Android while supporting desktop and tablets. Test screen sizes, portrait/landscape, touch controls, button sizes, keyboard behavior, safe areas, scrolling, modal positioning, canvas scaling, orientation changes, and low-memory devices.
+
+Prevent unwanted zoom, horizontal scrolling, overlapping or cut-off UI, touch conflicts, and unresponsive controls.
+
+==================================================
+PHASE 9 — AUDIO & VISUAL EXPERIENCE
+==================================================
+
+Inspect background music, sound effects, button/collision/game-over sounds, multiplayer notifications, volume settings, audio loading, and cleanup. Improve animations and feedback without harming performance. Respect browser autoplay restrictions and provide mute controls.
+
+==================================================
+PHASE 10 — DATABASE & DATA INTEGRITY
+==================================================
+
+Inspect Firebase and local storage. Preserve user progress and higher existing scores; merge cloud/local progress safely; minimize duplicate writes; reject invalid data; follow security rules; handle offline behavior; isolate account data; and keep migrations backward compatible. Never delete player data.
+
+==================================================
+PHASE 11 — ERROR HANDLING & RELIABILITY
+==================================================
+
+Handle network, Firebase, SMTP, authentication, multiplayer disconnect, missing asset, invalid saved data, unexpected game-state, and browser compatibility errors. Provide understandable messages and graceful recovery. Never expose stack traces, secrets, internal server details, or private user information to players.
+
+==================================================
+PHASE 12 — ACCESSIBILITY & QUALITY OF LIFE
+==================================================
+
+Improve keyboard navigation, screen-reader labels, button accessibility, contrast, readability, reduced-motion support, loading indicators, confirmation messages, and consistent navigation.
+
+==================================================
+PHASE 13 — TESTING & VERIFICATION
+==================================================
+
+Run appropriate TypeScript, lint, production build, unit, integration, Firebase rules, authentication, email, multiplayer, game physics/collision, mobile responsiveness, performance, and dependency-security tests.
+
+Fix regressions caused by changes. Never claim a test passed unless it was actually executed. Clearly identify external services or scenarios that could not be tested.
+
+==================================================
+PHASE 14 — CODE QUALITY & MAINTAINABILITY
+==================================================
+
+Improve architecture without unnecessary rewrites. Remove only confirmed unused code, reduce duplication, improve naming and TypeScript types, separate responsibilities, improve reusable components, simplify overly complex functions, remove dead imports, document important logic, and keep the project understandable. Avoid unnecessary dependencies.
+
+==================================================
+PHASE 15 — FINAL PREMIUM TOUCHES
+==================================================
+
+Make the application feel finished and production-ready: consistent visual identity, smooth navigation, professional loading states, refined animations, clear feedback, reliable transitions, fast startup, stable multiplayer, reliable authentication, polished settings, and excellent mobile experience. Do not add random features just to increase feature count.
+
+==================================================
+FEATURE-BY-FEATURE CONFIGURATION & VERIFICATION — MANDATORY
+==================================================
+
+Create a complete inventory of every feature, mode, screen, setting, control, system, and user-facing function that already exists anywhere in the game. Also include every feature explicitly required by this master prompt. For EACH item in that inventory, inspect its implementation and determine whether it is correctly configured, connected to the right backend/services, accessible from the UI, functional on supported devices, secure, and compatible with the rest of the application. Do not merely check that a feature exists in the code: verify its complete user flow from the interface through the relevant game logic, API, database, authentication, and multiplayer services where applicable. Run appropriate tests or perform a documented manual verification for every feature. Fix broken, incomplete, misconfigured, disconnected, or inconsistent features; complete safe missing configuration; and ensure controls, buttons, menus, settings, modes, rewards, saved progress, and integrations actually work as intended. Check interactions between features, including edge cases, offline/online transitions, reloads, reconnects, and different screen sizes. Maintain a feature-by-feature checklist with one of these honest statuses for every item: VERIFIED WORKING, FIXED AND VERIFIED, PARTIALLY VERIFIED, BLOCKED, or NOT IMPLEMENTED. Never mark a feature verified solely because its code exists, and never claim tests were run if they were not. Do not invent new behavior where requirements are unclear; document uncertainty and ask for approval before risky or destructive changes. The task is not complete until every existing feature and every in-scope requirement has been individually checked, safely configured where needed, and its verification status included in the final report.
+
+==================================================
+STRICT DEVELOPMENT RULES
+==================================================
+
+1. Inspect before editing.
+2. Preserve all existing working features.
+3. Do not rebuild the game from scratch.
+4. Do not remove existing functionality.
+5. Do not reset Firebase or Firestore.
+6. Do not delete player accounts or progress.
+7. Do not change authentication architecture unnecessarily.
+8. Never expose secrets.
+9. Do not replace working Gmail SMTP.
+10. Do not weaken security rules.
+11. Do not disable tests to make builds pass.
+12. Do not make unrelated changes.
+13. Avoid unnecessary dependencies.
+14. Keep changes modular and maintainable.
+15. Test changes after implementation.
+16. Resolve regressions introduced by modifications.
+17. Explain risky migrations and obtain approval before proceeding.
+18. If a task cannot be completed safely, explain why rather than pretending it is complete.
+
+==================================================
+EXECUTION STRATEGY
+==================================================
+
+Work in this order:
+A. Complete project inspection and baseline tests.
+B. Security audit and confirmed vulnerability fixes.
+C. Critical bugs and reliability.
+D. Authentication, email, and Firebase verification.
+E. Gameplay and multiplayer reliability.
+F. Performance and mobile optimization.
+G. UI/UX refinement and visual polish.
+H. Final testing and production build.
+
+Do not skip stages. If execution limits prevent completion, divide work into manageable batches and maintain a completed/pending checklist. Do not stop after merely generating an audit report; implement safe, verified improvements wherever access permits.
+
+==================================================
+FINAL REPORT
+==================================================
+
+Provide:
+1. Files inspected.
+2. Bugs discovered and fixed.
+3. Security vulnerabilities discovered and resolved.
+4. Performance improvements.
+5. UI/UX improvements.
+6. Gameplay improvements.
+7. Multiplayer improvements.
+8. Authentication and email improvements.
+9. Dependencies added, updated, or removed.
+10. Tests executed and actual results.
+11. Build status.
+12. Feature-by-feature verification checklist and statuses.
+13. Remaining issues and manual actions.
+14. Overall production-readiness assessment.
+
+Separate completed work from recommendations and unverified items.
+
+FINAL OBJECTIVE:
+Transform the existing GUST & GLIDE project into a polished, secure, fast, reliable, professional-quality kite gaming application while preserving every existing working feature and all player data.
+
+QUALITY OVER QUANTITY. STABILITY OVER UNNECESSARY REWRITES. SECURITY WITHOUT BREAKING FUNCTIONALITY.
